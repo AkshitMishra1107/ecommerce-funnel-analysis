@@ -50,3 +50,6 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .panel { padding: clamp(17px, 2vw, 24px); }
 .panel-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; margin-bottom: 16px; }
 .panel-heading h2 { font-size: clamp(1.14rem, 1.7vw, 1.43rem); letter-spacing: -.025em; line-height: 1.2; }
+.panel-heading p { margin-top: 5px; font-size: .88rem; color: var(--muted); }
+.cohort { color: var(--muted); font-size: .82rem; font-family: var(--mono); }
+.funnel-rows { display: grid; gap: 5px; list-style: none; margin: 0; padding: 0; }
