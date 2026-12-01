@@ -36,3 +36,5 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .report-intro p:not(.source-badge) { color: var(--muted); max-width: 56ch; }
 .comparison-link { display: inline-block; margin-top: 8px; font-size: .9rem; }
 .selectors { display: flex; gap: 12px; flex-wrap: wrap; }
+.selectors label { display: grid; gap: 5px; color: var(--muted); font-size: .85rem; font-weight: 650; }
+.selectors select { min-height: 44px; max-width: 100%; border: 1px solid #60727a; border-radius: 8px; padding: 7px 10px; color: var(--text); background: var(--inset); }
