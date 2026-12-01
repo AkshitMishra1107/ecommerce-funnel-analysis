@@ -41,3 +41,9 @@ class FunnelTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.workspace = Path(directory.name)
         self.input_file = self.workspace / "events.csv"
+
+    def write_events(self, rows, fields=FIELDS):
+        with self.input_file.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(fields)
+            writer.writerows(rows)
