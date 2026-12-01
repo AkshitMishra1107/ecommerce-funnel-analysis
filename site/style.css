@@ -10,3 +10,10 @@
   --green-dark: #204b38;
   --mono: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { background: var(--bg); color: var(--text); margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
+a { color: var(--green); font-weight: 650; text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+button, select { font: inherit; }
+button, select, summary { cursor: pointer; }
