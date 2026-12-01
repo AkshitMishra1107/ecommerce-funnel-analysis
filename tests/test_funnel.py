@@ -215,3 +215,9 @@ class FunnelTest(unittest.TestCase):
             self.assertEqual(len(list(csv.DictReader(stream))), 5)
         with (output / "scenarios.csv").open(newline="", encoding="utf-8") as stream:
             self.assertEqual(len(list(csv.DictReader(stream))), 3)
+
+    def test_missing_columns_are_named(self):
+        self.write_events([], fields=FIELDS[:-2])
+
+        with self.assertRaisesRegex(ValueError, "cart_value_usd, transaction_id"):
+            analyze(self.input_file)
