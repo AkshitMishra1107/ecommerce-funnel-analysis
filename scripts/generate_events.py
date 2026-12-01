@@ -41,3 +41,59 @@ def money(cents):
     if cents is None:
         return ""
     return f"{cents // 100}.{cents % 100:02d}"
+
+
+def generate_events(sessions, seed, start_date, days):
+    rng = Random(seed)
+    calendar = [start_date + timedelta(days=offset) for offset in range(days)]
+    day_weights = [WEEKDAY_WEIGHTS[day.weekday()] for day in calendar]
+    repeat_users = []
+    event_number = 0
+
+    for session_number in range(1, sessions + 1):
+        repeat_visit = bool(repeat_users) and rng.random() < 0.23
+        if repeat_visit:
+            user_number = rng.choice(repeat_users)
+        else:
+            user_number = session_number
+            repeat_users.append(user_number)
+
+        channel_index = rng.choices(range(len(CHANNELS)), weights=CHANNEL_WEIGHTS)[0]
+        channel = CHANNELS[channel_index]
+        mobile_share = MOBILE_SHARES[channel_index]
+        device = rng.choices(DEVICES, weights=(mobile_share, 0.95 - mobile_share, 0.05))[0]
+        view_rate, cart_rate, checkout_rate, purchase_rate = DEVICE_PROGRESSION[device]
+        intent = CHANNEL_INTENT[channel_index]
+        day = rng.choices(calendar, weights=day_weights)[0]
+        hour = rng.choices(range(24), weights=HOUR_WEIGHTS)[0]
+        clock = time(hour, rng.randrange(60), rng.randrange(60), tzinfo=timezone.utc)
+        timestamp = datetime.combine(day, clock)
+        user_id = f"user-{user_number:06d}"
+        session_id = f"session-{session_number:06d}"
+        cart_value = None
+        journey = [(STAGES[0], None, None, "")]
+
+        if rng.random() < view_rate + intent:
+            views = rng.choices((1, 2, 3, 4), weights=(53, 28, 14, 5))[0]
+            journey.extend((STAGES[1], None, None, "") for _ in range(views))
+            if rng.random() < cart_rate + intent / 2 + 0.04 * repeat_visit:
+                cart_value = rng.randrange(1195, 10000, 100)
+                journey.append((STAGES[2], cart_value, None, ""))
+                if rng.random() < 0.28:
+                    cart_value += rng.randrange(995, 6000, 100)
+                    journey.append((STAGES[2], cart_value, None, ""))
+                if rng.random() < checkout_rate:
+                    journey.append((STAGES[3], cart_value, None, ""))
+                    if rng.random() < purchase_rate + intent / 3 + 0.06 * repeat_visit:
+                        revenue = cart_value * 90 // 100 if rng.random() < 0.14 else cart_value
+                        transaction = f"order-{session_number:06d}"
+                        journey.append((STAGES[4], cart_value, revenue, transaction))
+
+        for event_name, value, revenue, transaction in journey:
+            event_number += 1
+            yield (
+                f"event-{event_number:08d}", user_id, session_id,
+                timestamp.strftime("%Y-%m-%dT%H:%M:%SZ"), event_name,
+                channel, device, money(revenue), transaction, money(value),
+            )
+            timestamp += timedelta(seconds=rng.randint(12, 135))
