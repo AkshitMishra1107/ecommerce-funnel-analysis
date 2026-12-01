@@ -123,3 +123,38 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(summary["quality"]["conflicting_transaction_values"], 1)
         self.assertEqual(summary["quality"]["purchase_events_invalid_revenue"], 3)
         self.assertEqual(summary["quality"]["purchase_events_missing_transaction_id"], 1)
+
+    def test_segments_use_first_landing_and_keep_order_attribution_additive(self):
+        left = [
+            event(
+                "a-00", "a", "landing", channel="Email", device="desktop",
+                occurred_at="2026-01-01T23:30:00-05:00",
+            ),
+            *[
+                event(f"a-0{index}", "a", stage, index)
+                for index, stage in enumerate(STAGES[1:4], start=1)
+            ],
+            event("a-04", "a", "purchase", 4, transaction="t1"),
+        ]
+        left = [
+            row if index == 0 else (*row[:3], f"2026-01-02T04:3{index}:00Z", *row[4:])
+            for index, row in enumerate(left)
+        ]
+        right = path("b", STAGES[:4]) + [
+            event(
+                "b-04", "b", "purchase", transaction="t1", revenue="25",
+                occurred_at="2026-01-03T00:00:00Z",
+            ),
+        ]
+        self.write_events(left + right)
+        summary = analyze(self.input_file)
+
+        self.assertEqual(summary["cohort_start"], "2026-01-01")
+        self.assertEqual(summary["cohort_end"], "2026-01-02")
+        segments = summary["segments"]
+        self.assertEqual([(row["channel"], row["device"]) for row in segments], [
+            ("Email", "desktop"), ("Organic Search", "mobile"),
+        ])
+        self.assertEqual([row["stages"][-1]["sessions"] for row in segments], [1, 1])
+        self.assertEqual([row["revenue"]["orders"] for row in segments], [1, 0])
+        self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, 0.0])
