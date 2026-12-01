@@ -84,3 +84,42 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(summary["stages"][-1]["dropoff_rate"], 0.5)
         self.assertEqual(summary["quality"]["sessions_without_landing"], 1)
         self.assertEqual(summary["quality"]["purchase_events_without_ordered_checkout"], 1)
+
+    def test_revenue_counts_each_order_once_and_rejects_non_usd_values(self):
+        rows = []
+        for session in ("a", "b", "c", "d", "e", "f"):
+            rows.extend(path(session, STAGES[:4]))
+        first_purchase = event("a-10", "a", "purchase", 10, transaction="first", revenue="100.10")
+        rows.extend([
+            first_purchase,
+            first_purchase,
+            event("a-10", "a", "purchase", 19, transaction="first", revenue="400"),
+            event("b-10", "b", "purchase", 10, transaction="second"),
+            event("b-11", "b", "purchase", 11, transaction="second", revenue="51.00"),
+            event("c-10", "c", "purchase", 10, transaction="first", revenue="300"),
+            event("c-11", "c", "purchase", 11, transaction="third", revenue="-80"),
+            event("d-10", "d", "purchase", 10, revenue="1000"),
+            event("e-10", "e", "purchase", 10, transaction="fourth", revenue="EUR 89.99"),
+            event("e-11", "e", "purchase", 11, transaction="fourth", revenue="89.999"),
+        ])
+        self.write_events(rows)
+
+        summary = analyze(self.input_file)
+        revenue = summary["revenue"]
+
+        self.assertEqual(summary["stages"][-1]["sessions"], 5)
+        self.assertEqual(revenue["orders"], 4)
+        self.assertEqual(revenue["orders_with_revenue"], 2)
+        self.assertEqual(revenue["actual_revenue_usd"], 151.10)
+        self.assertEqual(revenue["average_order_value_usd"], 75.55)
+        self.assertEqual(revenue["checkout_abandoners"], 1)
+        self.assertEqual(
+            revenue["scenarios"][1],
+            {"recovery_rate": 0.10, "expected_orders": 0.1, "estimated_revenue_usd": 7.56},
+        )
+        self.assertEqual(summary["quality"]["duplicate_event_rows"], 2)
+        self.assertEqual(summary["quality"]["conflicting_event_ids"], 1)
+        self.assertEqual(summary["quality"]["duplicate_transaction_rows"], 3)
+        self.assertEqual(summary["quality"]["conflicting_transaction_values"], 1)
+        self.assertEqual(summary["quality"]["purchase_events_invalid_revenue"], 3)
+        self.assertEqual(summary["quality"]["purchase_events_missing_transaction_id"], 1)
