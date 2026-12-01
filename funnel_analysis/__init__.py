@@ -116,3 +116,28 @@ def _scenario(rate, abandoners, order_value):
         "expected_orders": float(expected_orders),
         "estimated_revenue_usd": estimated_revenue,
     }
+
+
+def write_report(summary: dict, output_dir: str | Path) -> None:
+    """Write the aggregate JSON and CSV exports to the output directory."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output_dir) as temporary_directory:
+        pending = Path(temporary_directory)
+        _write_csv(pending / "funnel.csv", STAGE_FIELDS, summary["stages"])
+        _write_csv(
+            pending / "segments.csv",
+            ("channel", "device", *STAGE_FIELDS),
+            (
+                {"channel": segment["channel"], "device": segment["device"], **stage}
+                for segment in summary["segments"]
+                for stage in segment["stages"]
+            ),
+        )
+        _write_csv(pending / "scenarios.csv", SCENARIO_FIELDS, summary["revenue"]["scenarios"])
+        (pending / "summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        for filename in ("funnel.csv", "segments.csv", "scenarios.csv", "summary.json"):
+            (pending / filename).replace(output_dir / filename)
