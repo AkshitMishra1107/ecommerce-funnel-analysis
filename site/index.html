@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore an ordered ecommerce funnel and estimate checkout revenue recovery with DuckDB and Python.">
+  <meta name="theme-color" content="#121920">
+  <title>Checkout Compass | E-commerce Funnel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="report-data.js" defer></script>
+  <script src="rollup.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="./">Checkout<span>Compass</span></a>
+      <nav aria-label="Analysis navigation">
+        <a href="#funnel">Funnel</a>
+        <a href="#recovery">Recovery</a>
+        <a href="#method">Method</a>
+        <a href="https://github.com/AkshitMishra1107/ecommerce-funnel-analysis">Source code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="report-intro" aria-labelledby="report-title">
+      <div>
+        <p id="source-badge" class="source-badge">Report dataset</p>
+        <h1 id="report-title">E-commerce funnel</h1>
+        <p>See where sessions drop off and what recovering abandoned checkouts could be worth.</p>
+        <a id="comparison-link" class="comparison-link" hidden></a>
+      </div>
+      <div class="selectors" role="group" aria-label="Filter the funnel report">
+        <label>Channel <select id="channel"><option value="">All channels</option></select></label>
+        <label>Device <select id="device"><option value="">All devices</option></select></label>
+      </div>
+    </section>
+
+    <p class="error" id="report-error" role="alert" hidden>The report data could not be loaded. Rebuild the dashboard or refresh this page.</p>
+    <noscript><p>Enable JavaScript to explore the funnel or download the report below.</p></noscript>
+    <p id="report-status" class="sr-only" role="status"></p>
+
+    <div class="kpis" aria-label="Funnel indicators">
+      <section class="kpi"><h2>Landing sessions</h2><p id="visits">—</p><span>Entered the ordered funnel</span></section>
+      <section class="kpi"><h2>Purchase conversion</h2><p id="conversion">—</p><span>Purchase sessions / landing sessions</span></section>
+      <section class="kpi"><h2>Checkout abandoners</h2><p id="abandoners">—</p><span>Reached checkout without a purchase</span></section>
+      <section class="kpi kpi-upside"><h2>Estimated recovery</h2><p id="upside">—</p><span id="upside-caption">10% recovery scenario</span></section>
+    </div>
+
+    <div class="board">
+      <section id="funnel" class="panel" aria-labelledby="funnel-heading">
+        <div class="panel-heading"><div><h2 id="funnel-heading">Ordered session funnel</h2><p>Bar length shows % of landing sessions. Select a stage to inspect it.</p></div><span id="cohort" class="cohort"></span></div>
+        <ol id="funnel-rows" class="funnel-rows" aria-label="Funnel stages"></ol>
+      </section>
+
+      <section class="panel detail" aria-labelledby="detail-heading">
+        <div class="panel-heading"><div><h2 id="detail-heading">Stage detail</h2><p id="stage-context">Select a funnel stage</p></div></div>
+        <p class="detail-number" id="stage-rate">—</p>
+        <p class="detail-label" id="stage-label">Drop-off from previous stage</p>
+        <dl class="detail-stats">
+          <dt>Sessions reaching stage</dt><dd id="stage-sessions">—</dd>
+          <dt>Sessions lost from previous stage</dt><dd id="stage-lost">—</dd>
+          <dt>Share of landing sessions</dt><dd id="stage-share">—</dd>
+        </dl>
+      </section>
+
+      <section id="recovery" class="panel recovery" aria-labelledby="recovery-heading">
+        <div class="panel-heading"><div><h2 id="recovery-heading">Revenue recovery scenarios</h2><p>Checkout abandoners × recovery rate × observed average order value.</p></div></div>
+        <div class="scenario-control" aria-label="Checkout recovery rate" role="group">
+          <button type="button" data-rate="0.05" aria-pressed="false">5% recovery</button>
+          <button type="button" data-rate="0.1" aria-pressed="true">10% recovery</button>
+          <button type="button" data-rate="0.2" aria-pressed="false">20% recovery</button>
+        </div>
+        <dl class="detail-stats compact">
+          <dt>Observed purchase revenue</dt><dd id="actual">—</dd>
+          <dt>Observed average order value</dt><dd id="aov">—</dd>
+          <dt>Expected recovered orders</dt><dd id="recovered-orders">—</dd>
+        </dl>
+        <p class="note">These are what-if estimates. The calculation assumes recovered orders have the same average value as observed orders.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="segments-heading">
+        <div class="panel-heading"><div><h2 id="segments-heading">Segment comparison</h2><p>Device and channel combinations in the selected cohort.</p></div></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Segment comparison table">
+          <table>
+            <caption class="sr-only">Landing sessions and purchase rates by device and channel</caption>
+            <thead><tr><th scope="col">Segment</th><th scope="col">Sessions</th><th scope="col">Purchase rate</th></tr></thead>
+            <tbody id="segment-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section id="method" class="panel method" aria-labelledby="method-heading">
+      <div class="panel-heading">
+        <div><h2 id="method-heading">Data and methodology</h2><p id="source-attribution">Source details are included in the aggregate report.</p></div>
+        <a class="report-link" href="summary.json" download>Download report</a>
+      </div>
+      <details><summary>How sessions and revenue are counted</summary>
+        <p>Each session enters at its first landing. A later stage counts only when that session reached every earlier stage in order. Channel and device come from the landing event. Orders are deduplicated by transaction ID. Missing order amounts are excluded from average order value.</p>
+      </details>
+      <details><summary>Data quality</summary><dl id="quality-stats" class="detail-stats"></dl></details>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Checkout Compass</span><span>Built by Akshit Mishra with Python and DuckDB</span></footer>
+</body>
+</html>
