@@ -35,3 +35,9 @@ def positive_int(value):
     if number < 1:
         raise argparse.ArgumentTypeError("must be a positive integer")
     return number
+
+
+def money(cents):
+    if cents is None:
+        return ""
+    return f"{cents // 100}.{cents % 100:02d}"
