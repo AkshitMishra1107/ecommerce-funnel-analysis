@@ -1,0 +1,12 @@
+:root {
+  color-scheme: dark;
+  --bg: #11171d;
+  --card: #19222a;
+  --inset: #141c24;
+  --line: #35434c;
+  --text: #eef4f1;
+  --muted: #acbbb9;
+  --green: #83e7ab;
+  --green-dark: #204b38;
+  --mono: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+}
