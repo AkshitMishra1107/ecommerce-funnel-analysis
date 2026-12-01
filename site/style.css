@@ -24,3 +24,8 @@ button, select, summary { cursor: pointer; }
 .shell { width: min(1200px, 100% - 64px); margin-inline: auto; }
 .top { border-bottom: 1px solid var(--line); background: #141c23; }
 .top-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; }
+.wordmark { text-decoration: none; color: var(--text); font-size: 1.14rem; letter-spacing: -.045em; font-weight: 800; }
+.wordmark span { color: var(--green); }
+nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: .88rem; }
+nav a:hover { color: var(--text); }
