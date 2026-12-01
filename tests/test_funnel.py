@@ -33,3 +33,11 @@ def path(session, stages=STAGES, **attributes):
         event(f"{session}-{index:02d}", session, stage, index, **attributes)
         for index, stage in enumerate(stages)
     ]
+
+
+class FunnelTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.workspace = Path(directory.name)
+        self.input_file = self.workspace / "events.csv"
