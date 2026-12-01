@@ -26,3 +26,10 @@ def event(
         occurred_at or f"2026-01-01T10:{minute:02d}:00Z",
         name, channel, device, revenue, transaction, "",
     )
+
+
+def path(session, stages=STAGES, **attributes):
+    return [
+        event(f"{session}-{index:02d}", session, stage, index, **attributes)
+        for index, stage in enumerate(stages)
+    ]
