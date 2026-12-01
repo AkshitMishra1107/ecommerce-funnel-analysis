@@ -126,3 +126,7 @@ def main():
         temporary.unlink(missing_ok=True)
 
     print(f"Wrote {options.sessions:,} fictional sessions to {options.output} (seed {options.seed}).")
+
+
+if __name__ == "__main__":
+    main()
