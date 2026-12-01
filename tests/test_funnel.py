@@ -221,3 +221,7 @@ class FunnelTest(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "cart_value_usd, transaction_id"):
             analyze(self.input_file)
+
+
+if __name__ == "__main__":
+    unittest.main()
