@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('users can inspect checkouts and compare revenue scenarios', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/demo/');
   await expect(page.getByText('Fictional demo data', { exact: true })).toBeVisible();
   await expect(page.locator('#visits')).toHaveText('12,000');
   await expect(page.locator('#abandoners')).toHaveText('818');
@@ -14,23 +14,26 @@ test('users can inspect checkouts and compare revenue scenarios', async ({ page 
 
 test('device filters and the downloadable report work at phone width', async ({ page, request }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/');
+  await page.goto('/demo/');
   await page.getByLabel('Device').selectOption('Mobile');
   await expect(page.locator('#visits')).toHaveText('8,073');
   await expect(page.locator('#abandoners')).toHaveText('563');
   await expect(page.getByRole('row', { name: /Mobile \/ Organic Search/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  const response = await request.get(await page.getByRole('link', { name: 'Download report' }).getAttribute('href'));
+  const downloadUrl = await page.getByRole('link', { name: 'Download report' }).evaluate(link => link.href);
+  const response = await request.get(downloadUrl);
   expect(response.ok()).toBe(true);
   expect((await response.json()).revenue.actual_revenue_usd).toBe(49990.8);
 });
 
-test('the observed GA4 snapshot reports events and leaves unsupported revenue blank', async ({ page }) => {
+test('the default dashboard uses observed GA4 events and links to the fictional revenue scenarios', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'View observed GA4 snapshot' }).click();
-  await expect(page.getByText('Observed GA4 snapshot', { exact: true })).toBeVisible();
-  await expect(page.locator('#visits')).toHaveText('106,550');
-  await expect(page.locator('#abandoners')).toHaveText('404');
+  await expect(page.getByText('Observed GA4 data · 92 days', { exact: true })).toBeVisible();
+  await expect(page.locator('#visits')).toHaveText('354,857');
+  await expect(page.locator('#abandoners')).toHaveText('2,345');
   await expect(page.locator('#actual')).toHaveText('—');
-  await expect(page.locator('#upside-caption')).toHaveText('USD amounts unavailable for this selection');
+  await expect(page.locator('#upside-title')).toHaveText('Checkout completion');
+  await expect(page.locator('#upside')).toHaveText('53.8%');
+  await page.getByRole('link', { name: 'View revenue scenario demo' }).click();
+  await expect(page.getByText('Fictional demo data', { exact: true })).toBeVisible();
 });

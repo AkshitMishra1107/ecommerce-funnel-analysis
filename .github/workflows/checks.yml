@@ -31,8 +31,9 @@ jobs:
       - run: node --check site/app.js && node --test tests/dashboard.test.cjs
       - run: python scripts/generate_events.py --output data/local/synthetic_events.csv
       - run: python -m funnel_analysis run --input data/local/synthetic_events.csv --output output/demo
-      - run: python scripts/build_site.py --report output/demo/summary.json --source demo --observed-report data/ga4_mirror_aggregate.json
-      - run: python scripts/check_demo.py dist/summary.json
+      - run: python scripts/build_site.py --report data/ga4_quarter_aggregate.json --source ga4-quarter --demo-report output/demo/summary.json
+      - run: python scripts/check_demo.py dist/demo/summary.json
+      - run: python scripts/check_observed.py dist/summary.json
       - run: npm ci --ignore-scripts
       - run: npm run test:browser
         env:
