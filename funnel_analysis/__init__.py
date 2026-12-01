@@ -69,3 +69,37 @@ def _query_rows(connection, query):
     result = connection.execute(query)
     columns = [column[0] for column in result.description]
     return [dict(zip(columns, row, strict=True)) for row in result.fetchall()]
+
+
+def _metrics(row):
+    stages = []
+    previous_sessions = None
+    landing_sessions = row["landing"]
+    for name, label in STAGES:
+        sessions = row[name]
+        dropoff = previous_sessions - sessions if previous_sessions is not None else None
+        stages.append({
+            "stage": name,
+            "label": label,
+            "sessions": sessions,
+            "conversion_rate": sessions / landing_sessions if landing_sessions else None,
+            "dropoff_sessions": dropoff,
+            "dropoff_rate": dropoff / previous_sessions if previous_sessions else None,
+        })
+        previous_sessions = sessions
+
+    abandoners = row["begin_checkout"] - row["purchase"]
+    actual_revenue = row["actual_revenue_usd"]
+    valued_orders = row["orders_with_revenue"]
+    order_value = actual_revenue / valued_orders if valued_orders else None
+    return {
+        "stages": stages,
+        "revenue": {
+            "orders": row["orders"],
+            "orders_with_revenue": valued_orders,
+            "actual_revenue_usd": float(actual_revenue),
+            "average_order_value_usd": float(order_value) if order_value is not None else None,
+            "checkout_abandoners": abandoners,
+            "scenarios": [_scenario(rate, abandoners, order_value) for rate in RECOVERY_RATES],
+        },
+    }
