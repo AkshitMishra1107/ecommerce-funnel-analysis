@@ -67,3 +67,6 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .detail-label { color: var(--muted); font-size: .88rem; margin-bottom: 17px; }
 .detail-stats { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 9px; margin: 0; }
 .detail-stats dt, .detail-stats dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.detail-stats dt { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.detail-stats dd { text-align: right; font-weight: 680; font-variant-numeric: tabular-nums; }
+.scenario-control { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
