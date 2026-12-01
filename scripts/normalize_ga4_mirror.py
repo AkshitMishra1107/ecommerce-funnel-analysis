@@ -118,3 +118,7 @@ def main():
             temporary.unlink(missing_ok=True)
 
     print(f"Wrote {written:,} observed events to {options.output}. Skipped {skipped:,} rows.")
+
+
+if __name__ == "__main__":
+    main()
