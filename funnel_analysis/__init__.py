@@ -103,3 +103,16 @@ def _metrics(row):
             "scenarios": [_scenario(rate, abandoners, order_value) for rate in RECOVERY_RATES],
         },
     }
+
+
+def _scenario(rate, abandoners, order_value):
+    expected_orders = rate * abandoners
+    estimated_revenue = None
+    if order_value is not None:
+        amount = (expected_orders * order_value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        estimated_revenue = float(amount)
+    return {
+        "recovery_rate": float(rate),
+        "expected_orders": float(expected_orders),
+        "estimated_revenue_usd": estimated_revenue,
+    }
