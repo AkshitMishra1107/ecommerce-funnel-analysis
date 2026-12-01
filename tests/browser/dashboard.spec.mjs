@@ -34,6 +34,10 @@ test('the default dashboard uses observed GA4 events and links to the fictional 
   await expect(page.locator('#actual')).toHaveText('—');
   await expect(page.locator('#upside-title')).toHaveText('Checkout completion');
   await expect(page.locator('#upside')).toHaveText('53.8%');
+  const report = await (await page.request.get('/summary.json')).json();
+  expect(report.revenue.orders).toBeNull();
+  expect(report.revenue.actual_revenue_usd).toBeNull();
+  expect(report.revenue.coverage.eligible_purchase_events).toBe(3044);
   await page.getByRole('link', { name: 'View revenue scenario demo' }).click();
   await expect(page.getByText('Fictional demo data', { exact: true })).toBeVisible();
 });

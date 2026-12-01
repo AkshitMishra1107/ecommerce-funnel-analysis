@@ -110,12 +110,22 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(summary["stages"][-1]["sessions"], 5)
         self.assertEqual(revenue["orders"], 4)
         self.assertEqual(revenue["orders_with_revenue"], 2)
+        self.assertEqual(revenue["coverage"], {
+            "eligible_purchase_events": 8,
+            "events_with_transaction_id": 7,
+            "events_with_usd_amount": 4,
+        })
         self.assertEqual(revenue["actual_revenue_usd"], 151.10)
         self.assertEqual(revenue["average_order_value_usd"], 75.55)
         self.assertEqual(revenue["checkout_abandoners"], 1)
         self.assertEqual(
             revenue["scenarios"][1],
-            {"recovery_rate": 0.10, "expected_orders": 0.1, "estimated_revenue_usd": 7.56},
+            {
+                "recovery_rate": 0.10,
+                "expected_orders": 0.1,
+                "expected_purchase_sessions": 0.1,
+                "estimated_revenue_usd": 7.56,
+            },
         )
         self.assertEqual(summary["quality"]["duplicate_event_rows"], 2)
         self.assertEqual(summary["quality"]["conflicting_event_ids"], 1)
@@ -157,7 +167,77 @@ class FunnelTest(unittest.TestCase):
         ])
         self.assertEqual([row["stages"][-1]["sessions"] for row in segments], [1, 1])
         self.assertEqual([row["revenue"]["orders"] for row in segments], [1, 0])
-        self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, 0.0])
+        self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, None])
+        self.assertEqual([row["revenue"]["coverage"] for row in segments], [
+            {
+                "eligible_purchase_events": 1,
+                "events_with_transaction_id": 1,
+                "events_with_usd_amount": 0,
+            },
+            {
+                "eligible_purchase_events": 1,
+                "events_with_transaction_id": 1,
+                "events_with_usd_amount": 1,
+            },
+        ])
+
+    def test_unobserved_orders_and_revenue_are_distinct_from_a_real_zero(self):
+        self.write_events(
+            path("unobserved", device="mobile")
+            + path("free", STAGES[:4], device="desktop")
+            + [event("free-04", "free", "purchase", 4, transaction="free", revenue="0")],
+        )
+
+        summary = analyze(self.input_file)
+        desktop, mobile = (segment["revenue"] for segment in summary["segments"])
+
+        self.assertEqual(desktop["orders"], 1)
+        self.assertEqual(desktop["orders_with_revenue"], 1)
+        self.assertEqual(desktop["actual_revenue_usd"], 0.0)
+        self.assertEqual(desktop["average_order_value_usd"], 0.0)
+        self.assertIsNone(mobile["orders"])
+        self.assertIsNone(mobile["actual_revenue_usd"])
+        self.assertIsNone(mobile["average_order_value_usd"])
+        self.assertEqual(mobile["coverage"], {
+            "eligible_purchase_events": 1,
+            "events_with_transaction_id": 0,
+            "events_with_usd_amount": 0,
+        })
+        self.assertEqual(summary["revenue"]["orders"], 1)
+        self.assertEqual(summary["revenue"]["coverage"]["eligible_purchase_events"], 2)
+
+    def test_purchase_events_with_no_transaction_ids_or_amounts_do_not_imply_zero_revenue(self):
+        self.write_events(path("missing") + path("abandoned", STAGES[:4]))
+
+        revenue = analyze(self.input_file)["revenue"]
+
+        self.assertIsNone(revenue["orders"])
+        self.assertIsNone(revenue["actual_revenue_usd"])
+        self.assertEqual(revenue["orders_with_revenue"], 0)
+        self.assertEqual(revenue["coverage"], {
+            "eligible_purchase_events": 1,
+            "events_with_transaction_id": 0,
+            "events_with_usd_amount": 0,
+        })
+        self.assertEqual(revenue["scenarios"][1]["expected_purchase_sessions"], 0.1)
+        self.assertIsNone(revenue["scenarios"][1]["estimated_revenue_usd"])
+
+    def test_recovery_estimate_rounds_after_applying_the_recovery_rate(self):
+        orders = [
+            event(f"order-{index}", "buyer", "purchase", 4, transaction=f"txn-{index}", revenue=amount)
+            for index, amount in enumerate(("20", "20", "20", "20", "10", "10.01"))
+        ]
+        abandoned = [
+            row
+            for index in range(15)
+            for row in path(f"abandoned-{index}", STAGES[:4])
+        ]
+        self.write_events(path("buyer", STAGES[:4]) + orders + abandoned)
+
+        recovery = analyze(self.input_file)["revenue"]["scenarios"][2]
+
+        self.assertEqual(recovery["expected_purchase_sessions"], 3.0)
+        self.assertEqual(recovery["estimated_revenue_usd"], 50.01)
 
     def test_invalid_events_are_reported_without_receiving_funnel_credit(self):
         self.write_events([
@@ -191,6 +271,8 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual([stage["sessions"] for stage in summary["stages"]], [0, 0, 0, 0, 0])
         self.assertIsNone(summary["stages"][0]["conversion_rate"])
         self.assertIsNone(summary["stages"][1]["dropoff_rate"])
+        self.assertEqual(summary["revenue"]["orders"], 0)
+        self.assertEqual(summary["revenue"]["actual_revenue_usd"], 0.0)
         self.assertIsNone(summary["revenue"]["average_order_value_usd"])
         self.assertIsNone(summary["revenue"]["scenarios"][0]["estimated_revenue_usd"])
 

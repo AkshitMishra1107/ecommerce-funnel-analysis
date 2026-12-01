@@ -16,6 +16,15 @@ def main(path: Path) -> None:
         raise SystemExit('Unexpected number of observed or invalid funnel events.')
     if report['revenue']['checkout_abandoners'] != 2_345:
         raise SystemExit('Unexpected checkout abandonment total.')
+    revenue = report['revenue']
+    if revenue['orders'] is not None or revenue['actual_revenue_usd'] is not None:
+        raise SystemExit('Unobserved transaction IDs and USD amounts must remain unknown.')
+    if revenue['coverage'] != {
+        'eligible_purchase_events': 3_044,
+        'events_with_transaction_id': 0,
+        'events_with_usd_amount': 0,
+    }:
+        raise SystemExit('Unexpected purchase-event coverage.')
     if (report['revenue']['average_order_value_usd'] is not None or
             any(scenario['estimated_revenue_usd'] is not None for scenario in report['revenue']['scenarios'])):
         raise SystemExit('The observed export does not support dollar estimates.')

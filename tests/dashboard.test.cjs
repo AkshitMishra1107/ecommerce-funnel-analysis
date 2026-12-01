@@ -29,3 +29,24 @@ test('empty selections do not invent rates, order value or estimates', () => {
   assert.equal(result.revenue.average_order_value_usd, null);
   assert.equal(result.revenue.scenarios[0].estimated_revenue_usd, null);
 });
+
+test('currency ties round half up consistently with the Python report', () => {
+  const average = globalThis.checkoutCompassRollup(report, [segment(10, 3, 2, 20.15, 2)]);
+  assert.equal(average.revenue.average_order_value_usd, 10.08);
+  const estimate = globalThis.checkoutCompassRollup(report, [segment(50, 36, 1, 10.01, 1)]);
+  assert.equal(estimate.revenue.scenarios[0].estimated_revenue_usd, 35.04);
+});
+
+test('missing purchase identifiers and amounts remain unknown after filtering', () => {
+  const unknown = segment(10, 5, 2, null, 0);
+  unknown.revenue.orders = null;
+  unknown.revenue.coverage = {
+    eligible_purchase_events: 2,
+    events_with_transaction_id: 0,
+    events_with_usd_amount: 0,
+  };
+  const result = globalThis.checkoutCompassRollup(report, [unknown]);
+  assert.equal(result.revenue.orders, null);
+  assert.equal(result.revenue.actual_revenue_usd, null);
+  assert.equal(result.revenue.scenarios[0].expected_purchase_sessions, 0.3);
+});

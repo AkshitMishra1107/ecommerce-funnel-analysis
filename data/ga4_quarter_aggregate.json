@@ -45,28 +45,36 @@
     }
   ],
   "revenue": {
-    "orders": 0,
+    "orders": null,
     "orders_with_revenue": 0,
-    "actual_revenue_usd": 0.0,
+    "actual_revenue_usd": null,
     "average_order_value_usd": null,
     "checkout_abandoners": 2345,
     "scenarios": [
       {
         "recovery_rate": 0.05,
         "expected_orders": 117.25,
+        "expected_purchase_sessions": 117.25,
         "estimated_revenue_usd": null
       },
       {
         "recovery_rate": 0.1,
         "expected_orders": 234.5,
+        "expected_purchase_sessions": 234.5,
         "estimated_revenue_usd": null
       },
       {
         "recovery_rate": 0.2,
         "expected_orders": 469.0,
+        "expected_purchase_sessions": 469.0,
         "estimated_revenue_usd": null
       }
-    ]
+    ],
+    "coverage": {
+      "eligible_purchase_events": 3044,
+      "events_with_transaction_id": 0,
+      "events_with_usd_amount": 0
+    }
   },
   "quality": {
     "input_rows": 834387,
@@ -138,28 +146,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 330,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 16.5,
+            "expected_purchase_sessions": 16.5,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 33.0,
+            "expected_purchase_sessions": 33.0,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 66.0,
+            "expected_purchase_sessions": 66.0,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 391,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -210,28 +226,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 213,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 10.65,
+            "expected_purchase_sessions": 10.65,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 21.3,
+            "expected_purchase_sessions": 21.3,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 42.6,
+            "expected_purchase_sessions": 42.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 282,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -282,28 +306,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 10,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.5,
+            "expected_purchase_sessions": 0.5,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 1.0,
+            "expected_purchase_sessions": 1.0,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 2.0,
+            "expected_purchase_sessions": 2.0,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 15,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -354,28 +386,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 417,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 20.85,
+            "expected_purchase_sessions": 20.85,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 41.7,
+            "expected_purchase_sessions": 41.7,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 83.4,
+            "expected_purchase_sessions": 83.4,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 471,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -426,28 +466,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 289,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 14.45,
+            "expected_purchase_sessions": 14.45,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 28.9,
+            "expected_purchase_sessions": 28.9,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 57.8,
+            "expected_purchase_sessions": 57.8,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 365,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -498,28 +546,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 18,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.9,
+            "expected_purchase_sessions": 0.9,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 1.8,
+            "expected_purchase_sessions": 1.8,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 3.6,
+            "expected_purchase_sessions": 3.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 13,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -579,19 +635,27 @@
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 0,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -642,28 +706,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 45,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 2.25,
+            "expected_purchase_sessions": 2.25,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 4.5,
+            "expected_purchase_sessions": 4.5,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 9.0,
+            "expected_purchase_sessions": 9.0,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 58,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -714,28 +786,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 34,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 1.7,
+            "expected_purchase_sessions": 1.7,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 3.4,
+            "expected_purchase_sessions": 3.4,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 6.8,
+            "expected_purchase_sessions": 6.8,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 28,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -786,28 +866,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 4,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.2,
+            "expected_purchase_sessions": 0.2,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 0.4,
+            "expected_purchase_sessions": 0.4,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 0.8,
+            "expected_purchase_sessions": 0.8,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 3,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -858,28 +946,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 258,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 12.9,
+            "expected_purchase_sessions": 12.9,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 25.8,
+            "expected_purchase_sessions": 25.8,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 51.6,
+            "expected_purchase_sessions": 51.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 376,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -930,28 +1026,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 164,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 8.2,
+            "expected_purchase_sessions": 8.2,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 16.4,
+            "expected_purchase_sessions": 16.4,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 32.8,
+            "expected_purchase_sessions": 32.8,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 294,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -1002,28 +1106,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 8,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.4,
+            "expected_purchase_sessions": 0.4,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 0.8,
+            "expected_purchase_sessions": 0.8,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 1.6,
+            "expected_purchase_sessions": 1.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 16,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -1074,28 +1186,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 323,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 16.15,
+            "expected_purchase_sessions": 16.15,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 32.3,
+            "expected_purchase_sessions": 32.3,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 64.6,
+            "expected_purchase_sessions": 64.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 429,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -1146,28 +1266,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 223,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 11.15,
+            "expected_purchase_sessions": 11.15,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 22.3,
+            "expected_purchase_sessions": 22.3,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 44.6,
+            "expected_purchase_sessions": 44.6,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 288,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     },
     {
@@ -1218,28 +1346,36 @@
         }
       ],
       "revenue": {
-        "orders": 0,
+        "orders": null,
         "orders_with_revenue": 0,
-        "actual_revenue_usd": 0.0,
+        "actual_revenue_usd": null,
         "average_order_value_usd": null,
         "checkout_abandoners": 9,
         "scenarios": [
           {
             "recovery_rate": 0.05,
             "expected_orders": 0.45,
+            "expected_purchase_sessions": 0.45,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.1,
             "expected_orders": 0.9,
+            "expected_purchase_sessions": 0.9,
             "estimated_revenue_usd": null
           },
           {
             "recovery_rate": 0.2,
             "expected_orders": 1.8,
+            "expected_purchase_sessions": 1.8,
             "estimated_revenue_usd": null
           }
-        ]
+        ],
+        "coverage": {
+          "eligible_purchase_events": 15,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
       }
     }
   ]
