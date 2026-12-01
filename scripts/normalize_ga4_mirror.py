@@ -49,3 +49,45 @@ def channel_for(source, medium):
     if medium in {"cpc", "ppc"} and source.split(".")[0] in SEARCH_SOURCES:
         return "Paid Search"
     return CHANNELS.get(medium, "Other")
+
+
+def normalize(source, destination):
+    events = csv.DictReader(source)
+    missing = REQUIRED.difference(events.fieldnames or ())
+    if missing:
+        raise ValueError(f"missing columns: {', '.join(sorted(missing))}")
+
+    writer = csv.writer(destination, lineterminator="\n")
+    writer.writerow(FIELDS)
+    rows_written = 0
+    rows_skipped = 0
+    for row_number, row in enumerate(events, start=1):
+        stage = SOURCE_STAGES.get(row["event_name"])
+        pseudo_id = (row["user_pseudo_id"] or "").strip()
+        session = (row["session_id"] or "").strip()
+        if stage is None or pseudo_id.lower() in MISSING or not session.isdecimal() or int(session) == 0:
+            rows_skipped += 1
+            continue
+
+        timestamp = row["event_time"] or ""
+        try:
+            if not timestamp.endswith(" UTC"):
+                raise ValueError("expected an explicit UTC time")
+            event_time = datetime.strptime(timestamp, "%Y-%m-%d %H:%M:%S.%f UTC")
+        except ValueError as error:
+            raise ValueError(f"invalid event_time at source row {row_number}") from error
+
+        user_id = sha256(f"ga4-user:{pseudo_id}".encode()).hexdigest()
+        session_id = sha256(f"ga4-session:{pseudo_id}:{session}".encode()).hexdigest()
+        channel = channel_for(row["traffic_source"] or "", row["traffic_medium"] or "")
+        device = (row["device_category"] or "").strip().lower()
+        device = device.title() if device in {"desktop", "mobile", "tablet"} else "Unknown"
+        tie_order, event_name = stage
+        writer.writerow((
+            f"ga4-event-{tie_order}-{row_number:08d}", user_id, session_id,
+            f"{event_time.isoformat(timespec='microseconds')}Z", event_name,
+            channel, device, "", "", "",
+        ))
+        rows_written += 1
+
+    return rows_written, rows_skipped
