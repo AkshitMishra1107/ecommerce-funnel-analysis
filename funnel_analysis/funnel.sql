@@ -107,9 +107,13 @@ WHERE transaction_id IS NOT NULL
 GROUP BY transaction_id;
 
 CREATE TEMP VIEW funnel_totals AS
-WITH converted_sessions AS (
-    SELECT DISTINCT user_id, session_id
+WITH session_purchases AS (
+    SELECT user_id, session_id,
+           count(*) AS eligible_purchase_events,
+           count(transaction_id) AS events_with_transaction_id,
+           count(revenue_usd) AS events_with_usd_amount
     FROM qualifying_purchases
+    GROUP BY user_id, session_id
 ),
 session_orders AS (
     SELECT user_id, session_id, count(*) AS orders, count(revenue_usd) AS orders_with_revenue,
@@ -128,11 +132,14 @@ SELECT
     count(j.cart_index) AS add_to_cart,
     count(j.checkout_index) AS begin_checkout,
     count(p.session_id) AS purchase,
+    coalesce(sum(p.eligible_purchase_events), 0) AS eligible_purchase_events,
+    coalesce(sum(p.events_with_transaction_id), 0) AS events_with_transaction_id,
+    coalesce(sum(p.events_with_usd_amount), 0) AS events_with_usd_amount,
     coalesce(sum(s.orders), 0) AS orders,
     coalesce(sum(s.orders_with_revenue), 0) AS orders_with_revenue,
     coalesce(sum(s.actual_revenue_usd), 0) AS actual_revenue_usd
 FROM journeys AS j
-LEFT JOIN converted_sessions AS p USING (user_id, session_id)
+LEFT JOIN session_purchases AS p USING (user_id, session_id)
 LEFT JOIN session_orders AS s USING (user_id, session_id)
 GROUP BY GROUPING SETS ((), (j.channel, j.device));
 

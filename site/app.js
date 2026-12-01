@@ -97,7 +97,11 @@
     }
     write('actual', display(currency, revenue.orders_with_revenue ? revenue.actual_revenue_usd : null));
     write('aov', display(currency, revenue.average_order_value_usd));
-    write('recovered-orders', display(number, scenario?.expected_orders));
+    write('recovered-orders', display(number, scenario?.expected_purchase_sessions ?? scenario?.expected_orders));
+    const coverage = revenue.coverage;
+    if (coverage) write('revenue-coverage',
+      `${number.format(coverage.events_with_transaction_id)} of ${number.format(coverage.eligible_purchase_events)} qualifying purchase events have transaction IDs. ` +
+      `${number.format(coverage.events_with_usd_amount)} have usable USD amounts.`);
 
     stages.forEach((stage, index) => {
       const row = stageRows[index];

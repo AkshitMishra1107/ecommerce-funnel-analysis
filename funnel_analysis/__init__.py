@@ -24,7 +24,9 @@ RECOVERY_RATES = (Decimal("0.05"), Decimal("0.10"), Decimal("0.20"))
 STAGE_FIELDS = (
     "stage", "label", "sessions", "conversion_rate", "dropoff_sessions", "dropoff_rate",
 )
-SCENARIO_FIELDS = ("recovery_rate", "expected_orders", "estimated_revenue_usd")
+SCENARIO_FIELDS = (
+    "recovery_rate", "expected_orders", "expected_purchase_sessions", "estimated_revenue_usd",
+)
 
 
 def analyze(input_path: str | Path) -> dict:
@@ -89,31 +91,43 @@ def _metrics(row):
         previous_sessions = sessions
 
     abandoners = row["begin_checkout"] - row["purchase"]
+    purchase_events = row["eligible_purchase_events"]
+    events_with_order_id = row["events_with_transaction_id"]
     actual_revenue = row["actual_revenue_usd"]
     valued_orders = row["orders_with_revenue"]
     order_value = actual_revenue / valued_orders if valued_orders else None
     return {
         "stages": stages,
         "revenue": {
-            "orders": row["orders"],
+            "orders": None if purchase_events and not events_with_order_id else row["orders"],
             "orders_with_revenue": valued_orders,
-            "actual_revenue_usd": float(actual_revenue),
+            "actual_revenue_usd": None if purchase_events and not valued_orders else float(actual_revenue),
             "average_order_value_usd": float(order_value) if order_value is not None else None,
             "checkout_abandoners": abandoners,
-            "scenarios": [_scenario(rate, abandoners, order_value) for rate in RECOVERY_RATES],
+            "scenarios": [
+                _scenario(rate, abandoners, actual_revenue, valued_orders)
+                for rate in RECOVERY_RATES
+            ],
+            "coverage": {
+                "eligible_purchase_events": purchase_events,
+                "events_with_transaction_id": events_with_order_id,
+                "events_with_usd_amount": row["events_with_usd_amount"],
+            },
         },
     }
 
 
-def _scenario(rate, abandoners, order_value):
-    expected_orders = rate * abandoners
+def _scenario(rate, abandoners, actual_revenue, valued_orders):
+    expected_sessions = rate * abandoners
     estimated_revenue = None
-    if order_value is not None:
-        amount = (expected_orders * order_value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    if valued_orders:
+        estimate = expected_sessions * actual_revenue / valued_orders
+        amount = estimate.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         estimated_revenue = float(amount)
     return {
         "recovery_rate": float(rate),
-        "expected_orders": float(expected_orders),
+        "expected_orders": float(expected_sessions),
+        "expected_purchase_sessions": float(expected_sessions),
         "estimated_revenue_usd": estimated_revenue,
     }
 
