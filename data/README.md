@@ -1,5 +1,26 @@
 # Event data
 
+## Primary 92-day observed funnel
+
+The default dashboard processes an extract of Google's obfuscated Merchandise Store sample for November 1, 2020 through January 31, 2021. The [mirror author's pinned extraction notes](https://github.com/ViacheslavPomazan/GA4_Conversion_Funnel-PowerBI_Tableau_and_BigQuery_project/blob/cc93436ab9d14ddf7402d712945441620129c561/README.md) identify the underlying BigQuery tables, filters, and author-hosted download. [Google's source documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) describes the data's obfuscation and access requirements.
+
+| Item | Verified value |
+| --- | --- |
+| Raw file | 141,490,303 bytes, 867,307 records, 92 UTC dates |
+| Raw SHA-256 | `4ce499c70639bf5c9bd8ec0f9f88b46bcb408eadc67f9209ceb3fa37193a57e9` |
+| Canonical events | 834,387 valid records |
+| Canonical SHA-256 | `429bd8117e426b23b9d8f90311212fa6eccb11b0d79eefa49c2298390e01d953` |
+| Excluded event types | 19,305 `add_shipping_info` and 13,615 `add_payment_info` |
+
+Download the [author-linked CSV](https://drive.usercontent.google.com/download?id=1de58cEZOWrLjjCqQTtMt2_MUJfmkAgas&export=download&confirm=t) to `data/local/ga4_92day_source.csv` and verify the raw checksum before use. This repository publishes the adapter and aggregate results. Keep both downloaded and normalized rows in the ignored local directory. The mirror repository declares no license for redistributing its data.
+
+```sh
+python scripts/normalize_ga4_92day.py --input data/local/ga4_92day_source.csv --output data/local/ga4_92day_events.csv
+python -m funnel_analysis run --input data/local/ga4_92day_events.csv --output output/observed-92day
+```
+
+Session start supplies the landing step because the extract omits page views. Channel comes from first-user acquisition, and the canonical adapter excludes earlier-stage credit when two distinct stage types share an unresolved timestamp. Of the recorded purchase events, 3,044 followed a qualifying checkout and 2,535 lacked prior ordered checkout. Transaction IDs, USD amounts, and cart totals are unavailable in this export. Use the BigQuery extract below when those fields are required.
+
 ## Synthetic demo
 
 From the project root, run `python scripts/generate_events.py`. The standard-library generator writes `data/local/synthetic_events.csv` using seed `20261202` and builds 12,000 fictional sessions. Session starts span 91 days beginning September 1, 2025 in UTC. Pass `--output`, `--seed`, `--sessions`, `--start-date`, or `--days` to change those defaults. All event identifiers and money amounts are generated. The mobile and acquisition-channel differences are part of the simulation design.

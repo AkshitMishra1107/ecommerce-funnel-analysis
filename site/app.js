@@ -15,6 +15,7 @@
   const display = (formatter, value) => value === null || value === undefined ? '—' : formatter.format(value);
   const channel = $('channel');
   const device = $('device');
+  const hasRevenue = report.revenue.average_order_value_usd !== null;
   const scenarios = [...document.querySelectorAll('[data-rate]')];
   const stageRows = [];
   let recoveryRate = 0.1;
@@ -84,10 +85,16 @@
     write('visits', display(number, stages[0].sessions));
     write('conversion', display(percent, last.conversion_rate));
     write('abandoners', display(number, revenue.checkout_abandoners));
-    write('upside', display(currency, scenario?.estimated_revenue_usd));
-    write('upside-caption', scenario?.estimated_revenue_usd == null
-      ? 'USD amounts unavailable for this selection'
-      : `${percent.format(recoveryRate)} recovery scenario`);
+    if (hasRevenue) {
+      write('upside', display(currency, scenario?.estimated_revenue_usd));
+      write('upside-caption', scenario?.estimated_revenue_usd == null
+        ? 'USD amounts unavailable for this selection'
+        : `${percent.format(recoveryRate)} recovery scenario`);
+    } else {
+      const checkout = stages.at(-2).sessions;
+      write('upside', display(percent, checkout ? last.sessions / checkout : null));
+      write('upside-caption', 'Purchase sessions / checkout sessions');
+    }
     write('actual', display(currency, revenue.orders_with_revenue ? revenue.actual_revenue_usd : null));
     write('aov', display(currency, revenue.average_order_value_usd));
     write('recovered-orders', display(number, scenario?.expected_orders));
@@ -113,6 +120,12 @@
 
   write('source-badge', report.source.display);
   write('source-attribution', report.source.description);
+  if (!hasRevenue) {
+    write('upside-title', 'Checkout completion');
+    write('recovery-heading', 'Checkout recovery scenarios');
+    write('recovery-method', 'Checkout abandoners × assumed recovery rate. The result is an expected count.');
+    write('recovery-note', 'Dollar estimates require transaction IDs and confirmed USD order values.');
+  }
   if (report.comparison) {
     const comparison = $('comparison-link');
     comparison.href = report.comparison.href;

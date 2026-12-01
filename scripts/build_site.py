@@ -18,6 +18,10 @@ SOURCES = {
         'display': 'Observed GA4 snapshot',
         'description': 'November 2020 obfuscated Google Merchandise Store events. Session start is the landing proxy. Revenue estimates require transaction IDs and USD amounts, which this export omits.',
     },
+    'ga4-quarter': {
+        'display': 'Observed GA4 data · 92 days',
+        'description': 'Obfuscated Google Merchandise Store events from November 2020 through January 2021. Session start supplies the landing step. Transaction IDs and USD amounts were omitted from this export.',
+    },
     'custom': {
         'display': 'User-provided event data',
         'description': 'Report generated from a user-provided event file. Review source rights before publishing.',
@@ -49,10 +53,20 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=Path('dist'))
     parser.add_argument('--source', required=True, choices=tuple(SOURCES))
-    parser.add_argument('--observed-report', type=Path, help='Optional, verified GA4 mirror aggregate')
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument('--observed-report', type=Path, help='Optional November GA4 mirror aggregate')
+    comparison.add_argument('--demo-report', type=Path, help='Optional fictional revenue scenarios alongside observed data')
     args = parser.parse_args()
 
-    if args.observed_report:
+    if args.demo_report:
+        if args.source not in {'ga4', 'ga4-quarter', 'ga4-mirror'}:
+            parser.error('--demo-report requires an observed GA4 source')
+        to_demo = {'href': 'demo/index.html', 'label': 'View revenue scenario demo'}
+        build(args.report, args.output, args.source, to_demo)
+        build(args.report, args.output / 'observed', args.source, {**to_demo, 'href': '../demo/index.html'})
+        build(args.demo_report, args.output / 'demo', 'demo',
+              {'href': '../index.html', 'label': 'View the observed GA4 report'})
+    elif args.observed_report:
         if args.source != 'demo':
             parser.error('--observed-report is only available alongside the fictional demo')
         build(args.report, args.output, args.source, {'href': 'observed/', 'label': 'View observed GA4 snapshot'})

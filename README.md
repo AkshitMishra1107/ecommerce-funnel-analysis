@@ -2,11 +2,21 @@
 
 An end-to-end e-commerce funnel and drop-off analysis built with **Python, DuckDB SQL, and JavaScript**. Follow each session from its first landing to purchase, find where the most sessions leave, and estimate the revenue that checkout recovery could generate.
 
-**[Explore the interactive dashboard](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/)** · **[Inspect the observed GA4 snapshot](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/observed/)**
+**[Explore the observed GA4 funnel](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/)** · **[Try the fictional revenue scenarios](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/demo/)**
 
-## Observed GA4 snapshot
+## Observed funnel · 92 days
 
-The same pipeline processed **274,498 events** from a November 2020 export of Google's obfuscated Merchandise Store sample. It found 106,550 landing-proxy sessions, 25,196 product views, 2,044 cart additions, 818 checkout sessions, and 414 purchases with the full ordered sequence. The checkout-to-purchase step lost **404 sessions (49.4%)**. The export omits transaction identifiers and confirmed USD amounts, so this report displays event counts and leaves revenue estimates unavailable. The strict funnel counts the complete recorded path. Some sessions purchased without every earlier stage being observed. [Source and reproduction](data/README.md)
+The primary dashboard uses **834,387 observed funnel events** from an export of Google's obfuscated Merchandise Store sample spanning **November 1, 2020 through January 31, 2021**. The source contained 867,307 events, including 32,920 shipping and payment events outside the five-stage funnel.
+
+| Ordered stage | Sessions |
+| --- | ---: |
+| Session start (landing proxy) | 354,857 |
+| Product view | 74,974 |
+| Add to cart | 14,043 |
+| Begin checkout | 5,080 |
+| Purchase | 2,735 |
+
+**2,345 checkout sessions (46.2%)** stopped before an ordered purchase. **0.77%** of starting sessions reached purchase through the full recorded path. Orders that skipped a recorded stage are excluded from ordered conversion. The source omits transaction identifiers and USD values. The observed dashboard therefore reports drop-offs and models recovered order counts. The fictional demo shows how verified amounts would support dollar estimates. [Source and reproduction](data/README.md)
 
 ## Demo findings
 
@@ -32,7 +42,7 @@ With Python 3.11 or newer, set up a virtual environment, then run from the repos
 python -m pip install .
 python scripts/generate_events.py --output data/local/synthetic_events.csv
 python -m funnel_analysis run --input data/local/synthetic_events.csv --output output/demo
-python scripts/build_site.py --report output/demo/summary.json --source demo --observed-report data/ga4_mirror_aggregate.json
+python scripts/build_site.py --report data/ga4_quarter_aggregate.json --source ga4-quarter --demo-report output/demo/summary.json
 ```
 
 Open `dist/index.html` or serve the folder with `python -m http.server 4173 --directory dist`. The dashboard filters by channel and device, shows stage-level losses, switches recovery assumptions, and downloads the aggregate report. The CLI also writes funnel, segment, and scenario CSVs.
@@ -42,12 +52,13 @@ Open `dist/index.html` or serve the folder with `python -m http.server 4173 --di
 - **Closed session funnel.** The first landing begins the sequence. Each later stage must follow the previous stage in the same user-session pair, ordered by UTC timestamp and then event ID. Stage conversion uses the landing count. Step drop-off uses the previous stage count.
 - **Segmentation.** The first landing supplies the channel and device. A report row counts a session, so a returning shopper can contribute multiple sessions.
 - **Revenue.** Purchase events qualify only after ordered checkout. Revenue counts global unique transaction IDs and uses known USD amounts. Orders with missing amounts are excluded from average order value. Recovery estimates apply the selected recovery rate to checkout abandoners and multiply by the observed order average. Recovered orders may have a different average value in practice.
-- **Sources.** [Data documentation](data/README.md) covers the fictional generator, canonical CSV, November GA4 snapshot, and official Google Merchandise Store extract. The site publishes aggregates only.
+- **Sources.** [Data documentation](data/README.md) covers the two observed GA4 exports, the canonical CSV, the fictional generator, and official BigQuery extraction with verified USD order fields. The site publishes aggregates only.
 
 The SQL lives in [`funnel_analysis/funnel.sql`](funnel_analysis/funnel.sql). The Python package validates the contract, executes DuckDB, and exports aggregates. GitHub Actions runs tests, reproduces the default demo, reconciles the aggregate totals, and publishes the dashboard.
 
 ```sh
 python -m unittest discover -s tests -v
 node --test tests/dashboard.test.cjs
-python scripts/check_demo.py dist/summary.json
+python scripts/check_demo.py dist/demo/summary.json
+python scripts/check_observed.py dist/summary.json
 ```

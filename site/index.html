@@ -47,7 +47,7 @@
       <section class="kpi"><h2>Landing sessions</h2><p id="visits">—</p><span>Entered the ordered funnel</span></section>
       <section class="kpi"><h2>Purchase conversion</h2><p id="conversion">—</p><span>Purchase sessions / landing sessions</span></section>
       <section class="kpi"><h2>Checkout abandoners</h2><p id="abandoners">—</p><span>Reached checkout without a purchase</span></section>
-      <section class="kpi kpi-upside"><h2>Estimated recovery</h2><p id="upside">—</p><span id="upside-caption">10% recovery scenario</span></section>
+      <section class="kpi kpi-upside"><h2 id="upside-title">Estimated recovery</h2><p id="upside">—</p><span id="upside-caption">10% recovery scenario</span></section>
     </div>
 
     <div class="board">
@@ -68,7 +68,7 @@
       </section>
 
       <section id="recovery" class="panel recovery" aria-labelledby="recovery-heading">
-        <div class="panel-heading"><div><h2 id="recovery-heading">Revenue recovery scenarios</h2><p>Checkout abandoners × recovery rate × observed average order value.</p></div></div>
+        <div class="panel-heading"><div><h2 id="recovery-heading">Revenue recovery scenarios</h2><p id="recovery-method">Checkout abandoners × recovery rate × observed average order value.</p></div></div>
         <div class="scenario-control" aria-label="Checkout recovery rate" role="group">
           <button type="button" data-rate="0.05" aria-pressed="false">5% recovery</button>
           <button type="button" data-rate="0.1" aria-pressed="true">10% recovery</button>
@@ -79,7 +79,7 @@
           <dt>Observed average order value</dt><dd id="aov">—</dd>
           <dt>Expected recovered orders</dt><dd id="recovered-orders">—</dd>
         </dl>
-        <p class="note">These are what-if estimates. The calculation assumes recovered orders have the same average value as observed orders.</p>
+        <p class="note" id="recovery-note">These are what-if estimates. The calculation assumes recovered orders have the same average value as observed orders.</p>
       </section>
 
       <section class="panel" aria-labelledby="segments-heading">
