@@ -23,3 +23,22 @@ SOURCES = {
         'description': 'Report generated from a user-provided event file. Review source rights before publishing.',
     },
 }
+
+
+def build(report_path: Path, output: Path, source: str, comparison=None) -> None:
+    report = json.loads(report_path.read_text(encoding='utf-8'))
+    if report.get('schema_version') != 1 or len(report.get('stages', [])) != 5:
+        raise ValueError('expected an aggregate version 1 report with five ordered stages')
+    report['source'] = SOURCES[source]
+    if comparison:
+        report['comparison'] = comparison
+    payload = json.dumps(report, allow_nan=False, ensure_ascii=True, separators=(',', ':'))
+    assets = Path(__file__).resolve().parents[1] / 'site'
+    output.mkdir(parents=True, exist_ok=True)
+    for name in ('index.html', 'style.css', 'app.js', 'rollup.js'):
+        shutil.copyfile(assets / name, output / name)
+    (output / 'summary.json').write_text(payload + '\n', encoding='utf-8')
+    (output / 'report-data.js').write_text(
+        f'globalThis.checkoutCompassReport = {payload};\n', encoding='utf-8',
+    )
+    print(f'Dashboard built at {output / "index.html"}')
