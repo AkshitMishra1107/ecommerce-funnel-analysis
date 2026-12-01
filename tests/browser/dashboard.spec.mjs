@@ -20,7 +20,8 @@ test('device filters and the downloadable report work at phone width', async ({ 
   await expect(page.locator('#abandoners')).toHaveText('563');
   await expect(page.getByRole('row', { name: /Mobile \/ Organic Search/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  const response = await request.get(await page.getByRole('link', { name: 'Download report' }).getAttribute('href'));
+  const downloadUrl = await page.getByRole('link', { name: 'Download report' }).evaluate(link => link.href);
+  const response = await request.get(downloadUrl);
   expect(response.ok()).toBe(true);
   expect((await response.json()).revenue.actual_revenue_usd).toBe(49990.8);
 });
