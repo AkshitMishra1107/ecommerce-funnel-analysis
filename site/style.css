@@ -20,3 +20,7 @@ button, select, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 [hidden] { display: none !important; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { display: inline-block; margin: 12px; }
+.shell { width: min(1200px, 100% - 64px); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); background: #141c23; }
+.top-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; }
