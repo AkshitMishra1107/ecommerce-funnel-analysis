@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "checkout-compass"
+version = "1.0.0"
+description = "Ordered e-commerce funnels and revenue recovery scenarios with DuckDB and Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["duckdb==1.5.6"]
+
+[tool.setuptools]
+packages = ["funnel_analysis"]
+
+[tool.setuptools.package-data]
+funnel_analysis = ["*.sql"]
