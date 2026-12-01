@@ -26,3 +26,7 @@ def main(path: Path) -> None:
     if report['source']['display'] != 'Fictional demo data':
         raise SystemExit('The public dashboard must identify the demo data as fictional.')
     print('Verified five funnel totals, segment reconciliation, and recovery from 818 abandoned checkouts.')
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]))
