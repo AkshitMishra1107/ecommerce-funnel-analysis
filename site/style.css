@@ -73,3 +73,6 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .scenario-control button { background: var(--inset); border: 1px solid #576a72; border-radius: 7px; color: var(--text); min-height: 44px; padding: 7px 13px; font-size: .88rem; font-weight: 650; }
 .scenario-control button:hover { background: #263c32; }
 .scenario-control button[aria-pressed="true"] { color: #14291d; background: var(--green); border-color: var(--green); }
+.note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+.table-wrap { max-width: 100%; overflow: auto; max-height: 280px; }
+table { border-collapse: collapse; width: 100%; font-size: .87rem; font-variant-numeric: tabular-nums; }
