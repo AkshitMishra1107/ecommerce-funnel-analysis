@@ -193,3 +193,25 @@ class FunnelTest(unittest.TestCase):
         self.assertIsNone(summary["stages"][1]["dropoff_rate"])
         self.assertIsNone(summary["revenue"]["average_order_value_usd"])
         self.assertIsNone(summary["revenue"]["scenarios"][0]["estimated_revenue_usd"])
+
+    def test_cli_writes_summary_and_csv_exports(self):
+        self.write_events(path("guest", STAGES[:3]))
+        output = self.workspace / "output"
+
+        run = subprocess.run(
+            [sys.executable, "-m", "funnel_analysis", "run",
+             "--input", str(self.input_file), "--output", str(output)],
+            capture_output=True, text=True, check=False,
+        )
+
+        self.assertEqual(run.returncode, 0, run.stderr)
+        with (output / "summary.json").open(encoding="utf-8") as stream:
+            summary = json.load(stream)
+        self.assertEqual(summary["schema_version"], 1)
+        self.assertEqual([stage["sessions"] for stage in summary["stages"]], [1, 1, 1, 0, 0])
+        with (output / "funnel.csv").open(newline="", encoding="utf-8") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 5)
+        with (output / "segments.csv").open(newline="", encoding="utf-8") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 5)
+        with (output / "scenarios.csv").open(newline="", encoding="utf-8") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 3)
