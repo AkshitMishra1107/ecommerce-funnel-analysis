@@ -86,3 +86,11 @@ summary { color: var(--text); font-size: .92rem; font-weight: 650; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 22px 0; color: var(--muted); font-size: .84rem; }
 .error { color: #ffbdad; margin-bottom: 12px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 32px); }
+  .top-inner, .report-intro { align-items: start; flex-direction: column; }
+  .top-inner { padding: 13px 0; gap: 7px; }
+  .report-intro { padding-top: 26px; gap: 12px; }
+  .board { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) { .kpi { padding: 11px; } nav { gap: 5px 13px; } }
