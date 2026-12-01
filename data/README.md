@@ -1,0 +1,47 @@
+# Event data
+
+## Synthetic demo
+
+From the project root, run `python scripts/generate_events.py`. The standard-library generator writes `data/local/synthetic_events.csv` using seed `20261202` and builds 12,000 fictional sessions. Session starts span 91 days beginning September 1, 2025 in UTC. Pass `--output`, `--seed`, `--sessions`, `--start-date`, or `--days` to change those defaults. All event identifiers and money amounts are generated. The mobile and acquisition-channel differences are part of the simulation design.
+
+## Google Merchandise Store mirror used in the dashboard
+
+The real-data dashboard uses an independently published November 2020 CSV extract from Google's obfuscated GA4 sample. The mirror contains `session_start`, `view_item`, `add_to_cart`, `begin_checkout`, and `purchase`. The normalization script uses recorded `session_start` events as a landing proxy. It hashes pseudo-user and session identifiers and omits country, city, and operating system. For equal timestamps, later stages sort first so a timestamp tie does not count as evidence of ordered progression. [Pinned extract and source repository](https://github.com/ross-bi/02_Ecommerce_Customer_Journey/blob/bc51f18ea40e3953f34c08d83382cc9ca4670600/data/raw_ga4_events.csv)
+
+The mirror contains purchase revenue in source currency and omits both currency and USD revenue. It also lacks transaction identifiers and cart values. The adapter leaves `revenue_usd`, `transaction_id`, and `cart_value_usd` blank. Real-data results support session funnel metrics, including observed purchase progression. Verified order counts, USD revenue, average order value, and cart-value estimates are unavailable for this extract. Channel is grouped from first-user acquisition. [Mirror extraction SQL and source fields](https://github.com/ross-bi/02_Ecommerce_Customer_Journey/blob/bc51f18ea40e3953f34c08d83382cc9ca4670600/README.md)
+
+The mirror repository's MIT license covers software and documentation. It does not explicitly grant separate rights to redistribute Google's data. The dashboard publishes aggregate counts computed by this project's pipeline. Raw and normalized mirror records remain in the ignored `data/local/` directory. [Mirror license](https://github.com/ross-bi/02_Ecommerce_Customer_Journey/blob/bc51f18ea40e3953f34c08d83382cc9ca4670600/LICENSE), [Google source and access](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
+
+From the project root, download the pinned 37,413,480-byte file to `data/local/raw_ga4_events.csv`. Its SHA-256 is `27c2678d6f75eadc541524400c88aee54c15c0ddd9525b33afd6a2b7eaa04d22`. The commands below reproduce the aggregate report after the project's dependencies are installed.
+
+```sh
+mkdir -p data/local
+curl --fail --location --output data/local/raw_ga4_events.csv https://raw.githubusercontent.com/ross-bi/02_Ecommerce_Customer_Journey/bc51f18ea40e3953f34c08d83382cc9ca4670600/data/raw_ga4_events.csv
+python scripts/normalize_ga4_mirror.py
+python -m funnel_analysis run --input data/local/ga4_mirror_events.csv --output data/local/ga4-mirror-report
+```
+
+## Official Google BigQuery export
+
+Google publishes 92 daily tables of obfuscated GA4 events from November 1, 2020 through January 31, 2021. The sample contains placeholders and some internal inconsistencies. Google documents access through an existing Google Cloud project with the BigQuery API enabled, including BigQuery Sandbox. Keep any extracted event rows under `data/local/` and check the dataset's applicable terms before redistributing them. The project distributes the extraction query and its own fictional fixture. [Google dataset and access requirements](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
+
+With an authorized project in the BigQuery web console, open `scripts/export_ga4_funnel.sql` in a query tab. Set `start_date` and `end_date` in the query settings as named `DATE` parameters. The dates select inclusive daily shards. Run the query, then save the CSV to `data/local/ga4_events.csv`. Use the full source date range for the full sample. The first or last session at a shard boundary may start or finish outside the export. [Google parameterized query instructions](https://docs.cloud.google.com/bigquery/docs/parameterized-queries)
+
+The equivalent Google Cloud CLI command in Bash is shown below. Replace `PROJECT_ID` with your existing authorized project identifier. The example selects one week for an initial run. [Google CLI reference](https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference)
+
+```sh
+mkdir -p data/local
+bq --quiet --project_id=PROJECT_ID --location=US --format=csv query \
+  --use_legacy_sql=false --max_rows=10000000 \
+  --parameter=start_date:DATE:2021-01-01 --parameter=end_date:DATE:2021-01-07 \
+  < scripts/export_ga4_funnel.sql > data/local/ga4_events.csv
+```
+
+### Extraction semantics
+
+- `landing` is the first observed `page_view` per GA4 session within the selected shards. The remaining four stages use their recorded GA4 event names. A session can lack a landing or another stage. Events can share a timestamp, and the sample has limited fields for resolving ties. [Google GA4 export examples](https://developers.google.com/analytics/bigquery/basic-queries)
+- `session_id` hashes the GA4 pseudo-user identifier together with `ga_session_id`. Rows with missing or placeholder user identifiers, missing session IDs, or invalid timestamps are dropped. The query hashes user and transaction identifiers and collapses identical projected events. [GA4 export schema](https://support.google.com/analytics/answer/7029846)
+- `channel` groups the recorded **first-user acquisition** source and medium. This dimension can differ from a later session's own referrer. Unclassified known media are `Other` and missing values are `Unknown`. Device categories come from the event. [GA4 export schema](https://support.google.com/analytics/answer/7029846)
+- `revenue_usd` is the reported event-level ecommerce purchase revenue in USD. `cart_value_usd` is the observed checkout value in USD, when available. Cart additions report only the items added in that action, so the extract leaves cart value empty before checkout. Any estimate that uses observed cart values covers a subset of abandoned baskets. [GA4 ecommerce event definitions](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events)
+
+The BigQuery query is provided for users with authorized project access. The dashboard's real-data results were computed from the pinned mirror above.
