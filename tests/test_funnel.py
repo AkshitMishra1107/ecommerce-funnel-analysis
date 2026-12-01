@@ -158,3 +158,25 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual([row["stages"][-1]["sessions"] for row in segments], [1, 1])
         self.assertEqual([row["revenue"]["orders"] for row in segments], [1, 0])
         self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, 0.0])
+
+    def test_invalid_events_are_reported_without_receiving_funnel_credit(self):
+        self.write_events([
+            event("", "a", "landing"),
+            event("missing-identity", "a", "landing", user=""),
+            event("bad-date", "a", "landing", occurred_at="yesterday"),
+            event("bad-event", "a", "enter_store"),
+            event("valid", "a", "landing", channel="", device=""),
+        ])
+
+        summary = analyze(self.input_file)
+        quality = summary["quality"]
+
+        self.assertEqual(quality["input_rows"], 5)
+        self.assertEqual(quality["invalid_rows"], 4)
+        self.assertEqual(quality["valid_events"], 1)
+        self.assertEqual(quality["rows_missing_event_id"], 1)
+        self.assertEqual(quality["rows_missing_session_identity"], 1)
+        self.assertEqual(quality["rows_invalid_timestamp"], 1)
+        self.assertEqual(quality["rows_invalid_event_name"], 1)
+        self.assertEqual(summary["segments"][0]["channel"], "Unknown")
+        self.assertEqual(summary["segments"][0]["device"], "Unknown")
