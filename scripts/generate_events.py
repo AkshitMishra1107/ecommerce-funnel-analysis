@@ -28,3 +28,10 @@ HOUR_WEIGHTS = (4, 3, 2, 2, 2, 3, 5, 8, 11, 13, 14, 16,
                 18, 16, 15, 14, 15, 17, 20, 22, 22, 19, 13, 8)
 WEEKDAY_WEIGHTS = (0.97, 0.98, 1.00, 1.02, 1.13, 0.96, 0.94)
 DEFAULT_SEED = 20261202
+
+
+def positive_int(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
