@@ -22,3 +22,7 @@ def main() -> None:
     except (ValueError, OSError, duckdb.Error) as error:
         parser.exit(1, f"Funnel analysis failed: {error}\n")
     print(f"Wrote funnel analysis to {arguments.output.resolve()}")
+
+
+if __name__ == "__main__":
+    main()
