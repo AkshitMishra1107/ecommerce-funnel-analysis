@@ -60,3 +60,7 @@ def main():
               {'href': '../', 'label': 'View fictional revenue demo'})
     else:
         build(args.report, args.output, args.source)
+
+
+if __name__ == '__main__':
+    main()
