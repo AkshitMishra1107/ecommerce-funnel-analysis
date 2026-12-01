@@ -38,3 +38,14 @@ CHANNELS = {
     "paidsearch": "Paid Search",
     "paid search": "Paid Search",
 }
+
+
+def channel_for(source, medium):
+    source, medium = source.strip().lower(), medium.strip().lower()
+    if source == "(direct)" and medium in {"", "(none)"}:
+        return "Direct"
+    if medium in MISSING or medium == "(none)":
+        return "Unknown"
+    if medium in {"cpc", "ppc"} and source.split(".")[0] in SEARCH_SOURCES:
+        return "Paid Search"
+    return CHANNELS.get(medium, "Other")
