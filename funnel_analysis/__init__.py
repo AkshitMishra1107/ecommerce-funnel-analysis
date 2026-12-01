@@ -63,3 +63,9 @@ def analyze(input_path: str | Path) -> dict:
             for row in segments
         ],
     }
+
+
+def _query_rows(connection, query):
+    result = connection.execute(query)
+    columns = [column[0] for column in result.description]
+    return [dict(zip(columns, row, strict=True)) for row in result.fetchall()]
