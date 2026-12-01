@@ -141,3 +141,10 @@ def write_report(summary: dict, output_dir: str | Path) -> None:
         )
         for filename in ("funnel.csv", "segments.csv", "scenarios.csv", "summary.json"):
             (pending / filename).replace(output_dir / filename)
+
+
+def _write_csv(path, fields, records):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(records)
