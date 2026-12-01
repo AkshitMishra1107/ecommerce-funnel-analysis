@@ -180,3 +180,16 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(quality["rows_invalid_event_name"], 1)
         self.assertEqual(summary["segments"][0]["channel"], "Unknown")
         self.assertEqual(summary["segments"][0]["device"], "Unknown")
+
+    def test_empty_cohort_has_undefined_rates_and_revenue_estimates(self):
+        self.write_events([])
+
+        summary = analyze(self.input_file)
+
+        self.assertIsNone(summary["cohort_start"])
+        self.assertEqual(summary["segments"], [])
+        self.assertEqual([stage["sessions"] for stage in summary["stages"]], [0, 0, 0, 0, 0])
+        self.assertIsNone(summary["stages"][0]["conversion_rate"])
+        self.assertIsNone(summary["stages"][1]["dropoff_rate"])
+        self.assertIsNone(summary["revenue"]["average_order_value_usd"])
+        self.assertIsNone(summary["revenue"]["scenarios"][0]["estimated_revenue_usd"])
