@@ -76,3 +76,8 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
 .table-wrap { max-width: 100%; overflow: auto; max-height: 280px; }
 table { border-collapse: collapse; width: 100%; font-size: .87rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { font-weight: 670; color: var(--muted); background: var(--inset); position: sticky; top: 0; }
+th:not(:first-child), td:not(:first-child) { text-align: right; white-space: nowrap; }
+.method { margin-top: 14px; }
+.method details { max-width: 80ch; margin-top: 12px; color: var(--muted); }
