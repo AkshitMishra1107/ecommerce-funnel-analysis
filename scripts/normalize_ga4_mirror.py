@@ -91,3 +91,30 @@ def normalize(source, destination):
         rows_written += 1
 
     return rows_written, rows_skipped
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=Path("data/local/raw_ga4_events.csv"))
+    parser.add_argument("--output", type=Path, default=Path("data/local/ga4_mirror_events.csv"))
+    options = parser.parse_args()
+    if options.input.resolve() == options.output.resolve():
+        parser.error("input and output must refer to different files")
+
+    options.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with options.input.open(newline="", encoding="utf-8-sig") as source, NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=options.output.parent,
+            prefix=f".{options.output.name}.", suffix=".tmp", delete=False,
+        ) as destination:
+            temporary = Path(destination.name)
+            written, skipped = normalize(source, destination)
+        temporary.replace(options.output)
+    except (OSError, ValueError, csv.Error) as error:
+        parser.exit(1, f"GA4 normalization failed: {error}\n")
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+    print(f"Wrote {written:,} observed events to {options.output}. Skipped {skipped:,} rows.")
