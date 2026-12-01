@@ -14,3 +14,15 @@ FIELDS = (
     "channel", "device", "revenue_usd", "transaction_id", "cart_value_usd",
 )
 STAGES = ("landing", "view_item", "add_to_cart", "begin_checkout", "purchase")
+
+
+def event(
+    event_id, session_id, name, minute=0, *,
+    user="u1", channel="Organic Search", device="mobile",
+    revenue="", transaction="", occurred_at=None,
+):
+    return (
+        event_id, user, session_id,
+        occurred_at or f"2026-01-01T10:{minute:02d}:00Z",
+        name, channel, device, revenue, transaction, "",
+    )
