@@ -97,3 +97,32 @@ def generate_events(sessions, seed, start_date, days):
                 channel, device, money(revenue), transaction, money(value),
             )
             timestamp += timedelta(seconds=rng.randint(12, 135))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path("data/local/synthetic_events.csv"))
+    parser.add_argument("--sessions", type=positive_int, default=12_000)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--start-date", type=date.fromisoformat, default=date(2025, 9, 1))
+    parser.add_argument("--days", type=positive_int, default=91)
+    options = parser.parse_args()
+
+    options.output.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="", dir=options.output.parent,
+        prefix=f".{options.output.name}.", suffix=".tmp", delete=False,
+    ) as file:
+        temporary = Path(file.name)
+
+    try:
+        with temporary.open("w", encoding="utf-8", newline="") as file:
+            writer = csv.writer(file, lineterminator="\n")
+            writer.writerow(FIELDS)
+            events = generate_events(options.sessions, options.seed, options.start_date, options.days)
+            writer.writerows(events)
+        temporary.replace(options.output)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+    print(f"Wrote {options.sessions:,} fictional sessions to {options.output} (seed {options.seed}).")
