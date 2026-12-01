@@ -42,3 +42,9 @@ h1 { line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); font-weight: 69
 .kpi, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
 .kpi { padding: 17px; }
 .kpi h2 { font-size: .9rem; font-weight: 660; color: var(--muted); }
+.kpi p { margin: 6px 0 2px; line-height: 1.12; font-size: clamp(1.66rem, 3.2vw, 2.8rem); font-weight: 680; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--muted); font-size: .81rem; }
+.kpi-upside { background: #1b322a; border-color: #457357; }
+.kpi-upside p, .detail-number { color: var(--green); }
+.board { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 14px; }
+.panel { padding: clamp(17px, 2vw, 24px); }
