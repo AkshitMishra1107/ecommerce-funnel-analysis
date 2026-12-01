@@ -42,3 +42,21 @@ def build(report_path: Path, output: Path, source: str, comparison=None) -> None
         f'globalThis.checkoutCompassReport = {payload};\n', encoding='utf-8',
     )
     print(f'Dashboard built at {output / "index.html"}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=Path('dist'))
+    parser.add_argument('--source', required=True, choices=tuple(SOURCES))
+    parser.add_argument('--observed-report', type=Path, help='Optional, verified GA4 mirror aggregate')
+    args = parser.parse_args()
+
+    if args.observed_report:
+        if args.source != 'demo':
+            parser.error('--observed-report is only available alongside the fictional demo')
+        build(args.report, args.output, args.source, {'href': 'observed/', 'label': 'View observed GA4 snapshot'})
+        build(args.observed_report, args.output / 'observed', 'ga4-mirror',
+              {'href': '../', 'label': 'View fictional revenue demo'})
+    else:
+        build(args.report, args.output, args.source)
