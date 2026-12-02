@@ -4,7 +4,7 @@ An end-to-end e-commerce funnel and drop-off analysis built with **Python, DuckD
 
 **[Explore the observed GA4 funnel](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/)** · **[Try the fictional revenue scenarios](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/demo/)**
 
-Read the [implementation guide](docs/implementation-guide.md) for the complete data flow, source-file map, calculations, testing, deployment, and an interview walkthrough. The [two-project reading guide](https://github.com/AkshitMishra1107/navguard/blob/main/docs/projects-reading-guide.md) explains how this work differs from NAVGuard.
+Read [Checkout Compass's implementation guide](docs/implementation-guide.md) for the complete data flow, source-file map, calculations, testing, deployment, and an interview walkthrough.
 
 ## Official GA4 analysis · 92 days
 
