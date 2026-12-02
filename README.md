@@ -4,19 +4,21 @@ An end-to-end e-commerce funnel and drop-off analysis built with **Python, DuckD
 
 **[Explore the observed GA4 funnel](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/)** · **[Try the fictional revenue scenarios](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/demo/)**
 
-## Observed funnel · 92 days
+## Official GA4 analysis · 92 days
 
-The primary dashboard uses **834,387 observed funnel events** from an export of Google's obfuscated Merchandise Store sample spanning **November 1, 2020 through January 31, 2021**. The source contained 867,307 events, including 32,920 shipping and payment events outside the five-stage funnel.
+The project profiles **4,295,584 source events** directly in Google's public BigQuery dataset for **November 1, 2020 through January 31, 2021**. The ordered model uses **822,743 relevant events** after selecting funnel stages, resolving session identities, deduplicating projected events, and retaining the first page view per session. Google's sample is obfuscated and can contain internal inconsistencies. [Official dataset documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
 
 | Ordered stage | Sessions |
 | --- | ---: |
-| Session start (landing proxy) | 354,857 |
-| Product view | 74,974 |
-| Add to cart | 14,043 |
-| Begin checkout | 5,080 |
-| Purchase | 2,735 |
+| First observed page view | 333,683 |
+| Product view | 75,762 |
+| Add to cart | 14,168 |
+| Begin checkout | 5,130 |
+| Purchase | 2,752 |
 
-**2,345 checkout sessions (46.2%)** stopped before an ordered purchase. **0.77%** of starting sessions reached purchase through the full recorded path. Orders that skipped a recorded stage are excluded from ordered conversion. The source omits transaction identifiers and USD values. The observed dashboard therefore reports drop-offs and models recovered order counts. The fictional demo shows how verified amounts would support dollar estimates. [Source and reproduction](data/README.md)
+**2,378 checkout sessions (46.4%)** stopped before an ordered purchase. The model attributes **$195,658 in reported USD purchase revenue** to **2,721 unique, valued transaction IDs**. Their average order value is **$71.91**. At a hypothetical 10% recovery rate, 237.8 recovered purchase sessions would imply **$17,099.40** in additional reported revenue under the one-order-per-session assumption.
+
+Of 3,063 purchase events following an ordered checkout, 300 lacked a transaction ID. Seven repeated transaction IDs had conflicting amounts, for which the model uses the earliest valid amount. **9,521 sessions** had different stages sharing a timestamp. The model treats these ties conservatively, and the dashboard exposes the diagnostic. These tracking and obfuscation effects should be reviewed before treating a recorded funnel exit as shopper abandonment. [Coverage report](data/ga4_official_aggregate.json) · [Source profile](data/ga4_source_profile.json)
 
 ## Demo findings
 
@@ -42,17 +44,25 @@ With Python 3.11 or newer, set up a virtual environment, then run from the repos
 python -m pip install .
 python scripts/generate_events.py --output data/local/synthetic_events.csv
 python -m funnel_analysis run --input data/local/synthetic_events.csv --output output/demo
-python scripts/build_site.py --report data/ga4_quarter_aggregate.json --source ga4-quarter --demo-report output/demo/summary.json
+python scripts/build_site.py --report data/ga4_official_aggregate.json --source ga4 --demo-report output/demo/summary.json
 ```
 
 Open `dist/index.html` or serve the folder with `python -m http.server 4173 --directory dist`. The dashboard filters by channel and device, shows stage-level losses, switches recovery assumptions, and downloads the aggregate report. The CLI also writes funnel, segment, and scenario CSVs.
+
+To reproduce the official data extraction, use an authenticated Google Cloud CLI with an authorized BigQuery project. The extractor validates the query with a dry run, bounds its scan, validates the canonical CSV, and writes a checksum receipt. The recorded extract processed 1,758,856,042 bytes. [BigQuery reproduction guide](data/bigquery.md) · [Extraction receipt](data/ga4_extraction_receipt.json)
+
+```sh
+python scripts/extract_bigquery.py --project PROJECT_ID --dry-run
+python scripts/extract_bigquery.py --project PROJECT_ID
+python -m funnel_analysis run --input data/local/ga4_events.csv --output output/observed-bigquery
+```
 
 ## Method and data
 
 - **Closed session funnel.** The first landing begins the sequence. Each later stage must follow the previous stage in the same user-session pair, ordered by UTC timestamp and then event ID. Stage conversion uses the landing count. Step drop-off uses the previous stage count.
 - **Segmentation.** The first landing supplies the channel and device. A report row counts a session, so a returning shopper can contribute multiple sessions.
 - **Revenue.** Purchase events qualify only after ordered checkout. Revenue counts global unique transaction IDs and uses known USD amounts. Orders with missing amounts are excluded from average order value. The JSON reports missing identifiers or amounts as `null` and includes coverage counts overall and by segment. Recovery estimates model recovered purchase sessions, assuming one order per recovered session at the observed order average. The `expected_orders` field is retained as an alias for that assumption. Currency estimates round half up once to the nearest cent.
-- **Sources.** [Data documentation](data/README.md) covers the two observed GA4 exports, the canonical CSV, the fictional generator, and official BigQuery extraction with verified USD order fields. The site publishes aggregates only.
+- **Sources.** The primary dashboard uses the direct BigQuery extract with USD order fields. [Data documentation](data/README.md) also records the earlier mirrors and the fictional regression fixture. The site publishes aggregates only.
 
 The SQL lives in [`funnel_analysis/funnel.sql`](funnel_analysis/funnel.sql). The Python package validates the contract, executes DuckDB, and exports aggregates. GitHub Actions runs tests, reproduces the default demo, reconciles the aggregate totals, and publishes the dashboard.
 

@@ -1,8 +1,14 @@
 # Event data
 
-## Primary 92-day observed funnel
+## Current direct BigQuery extract
 
-The default dashboard processes an extract of Google's obfuscated Merchandise Store sample for November 1, 2020 through January 31, 2021. The [mirror author's pinned extraction notes](https://github.com/ViacheslavPomazan/GA4_Conversion_Funnel-PowerBI_Tableau_and_BigQuery_project/blob/cc93436ab9d14ddf7402d712945441620129c561/README.md) identify the underlying BigQuery tables, filters, and author-hosted download. [Google's source documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) describes the data's obfuscation and access requirements.
+The primary dashboard uses an executed query against `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`. The source profile covers 4,295,584 events across 92 daily shards from November 1, 2020 through January 31, 2021. The canonical export contains 822,743 relevant events. It uses the first observed page view as landing, hashed session and transaction identities, and reported USD purchase amounts. [Google source documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
+
+The recorded run scanned 1,758,856,042 bytes. The [source profile](ga4_source_profile.json), [aggregate result](ga4_official_aggregate.json), and [sanitized extraction receipt](ga4_extraction_receipt.json) contain measured counts and checksums. The [reproduction guide](bigquery.md) describes authenticated extraction and its scan limits. Raw events and local Google credentials stay in ignored directories.
+
+## Earlier 92-day mirror
+
+The earlier dashboard processed a mirror of Google's obfuscated Merchandise Store sample for November 1, 2020 through January 31, 2021. The [mirror author's pinned extraction notes](https://github.com/ViacheslavPomazan/GA4_Conversion_Funnel-PowerBI_Tableau_and_BigQuery_project/blob/cc93436ab9d14ddf7402d712945441620129c561/README.md) identify the underlying BigQuery tables, filters, and author-hosted download. [Google's source documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) describes the data's obfuscation and access requirements.
 
 | Item | Verified value |
 | --- | --- |
@@ -65,4 +71,4 @@ bq --quiet --project_id=PROJECT_ID --location=US --format=csv query \
 - `channel` groups the recorded **first-user acquisition** source and medium. This dimension can differ from a later session's own referrer. Unclassified known media are `Other` and missing values are `Unknown`. Device categories come from the event. [GA4 export schema](https://support.google.com/analytics/answer/7029846)
 - `revenue_usd` is the reported event-level ecommerce purchase revenue in USD. `cart_value_usd` is the observed checkout value in USD, when available. Cart additions report only the items added in that action, so the extract leaves cart value empty before checkout. Any estimate that uses observed cart values covers a subset of abandoned baskets. [GA4 ecommerce event definitions](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events)
 
-The BigQuery query is provided for users with authorized project access. The dashboard's real-data results were computed from the pinned mirror above.
+The direct BigQuery query has been executed. Its measured profile, aggregate report, and receipt are linked above.

@@ -50,3 +50,15 @@ test('missing purchase identifiers and amounts remain unknown after filtering', 
   assert.equal(result.revenue.actual_revenue_usd, null);
   assert.equal(result.revenue.scenarios[0].expected_purchase_sessions, 0.3);
 });
+
+test('known orders attributed elsewhere preserve a zero segment total', () => {
+  const duplicate = segment(10, 5, 2, 0, 0);
+  duplicate.revenue.coverage = {
+    eligible_purchase_events: 2,
+    events_with_transaction_id: 2,
+    events_with_usd_amount: 2,
+  };
+  const result = globalThis.checkoutCompassRollup(report, [duplicate]);
+  assert.equal(result.revenue.orders, 0);
+  assert.equal(result.revenue.actual_revenue_usd, 0);
+});

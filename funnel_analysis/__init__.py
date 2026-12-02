@@ -95,13 +95,15 @@ def _metrics(row):
     events_with_order_id = row["events_with_transaction_id"]
     actual_revenue = row["actual_revenue_usd"]
     valued_orders = row["orders_with_revenue"]
+    orders = None if purchase_events and not events_with_order_id else row["orders"]
+    revenue_unavailable = orders is None or (orders > 0 and not valued_orders)
     order_value = actual_revenue / valued_orders if valued_orders else None
     return {
         "stages": stages,
         "revenue": {
-            "orders": None if purchase_events and not events_with_order_id else row["orders"],
+            "orders": orders,
             "orders_with_revenue": valued_orders,
-            "actual_revenue_usd": None if purchase_events and not valued_orders else float(actual_revenue),
+            "actual_revenue_usd": None if revenue_unavailable else float(actual_revenue),
             "average_order_value_usd": float(order_value) if order_value is not None else None,
             "checkout_abandoners": abandoners,
             "scenarios": [

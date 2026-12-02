@@ -1,0 +1,1383 @@
+{
+  "schema_version": 1,
+  "cohort_start": "2020-11-01",
+  "cohort_end": "2021-01-31",
+  "stages": [
+    {
+      "stage": "landing",
+      "label": "Landing",
+      "sessions": 333683,
+      "conversion_rate": 1.0,
+      "dropoff_sessions": null,
+      "dropoff_rate": null
+    },
+    {
+      "stage": "view_item",
+      "label": "View item",
+      "sessions": 75762,
+      "conversion_rate": 0.22704782682965569,
+      "dropoff_sessions": 257921,
+      "dropoff_rate": 0.7729521731703443
+    },
+    {
+      "stage": "add_to_cart",
+      "label": "Add to cart",
+      "sessions": 14168,
+      "conversion_rate": 0.04245946002643227,
+      "dropoff_sessions": 61594,
+      "dropoff_rate": 0.8129933211900425
+    },
+    {
+      "stage": "begin_checkout",
+      "label": "Begin checkout",
+      "sessions": 5130,
+      "conversion_rate": 0.01537387280742501,
+      "dropoff_sessions": 9038,
+      "dropoff_rate": 0.6379164313946922
+    },
+    {
+      "stage": "purchase",
+      "label": "Purchase",
+      "sessions": 2752,
+      "conversion_rate": 0.008247348531390572,
+      "dropoff_sessions": 2378,
+      "dropoff_rate": 0.4635477582846004
+    }
+  ],
+  "revenue": {
+    "orders": 2721,
+    "orders_with_revenue": 2721,
+    "actual_revenue_usd": 195658.0,
+    "average_order_value_usd": 71.9066519661889,
+    "checkout_abandoners": 2378,
+    "scenarios": [
+      {
+        "recovery_rate": 0.05,
+        "expected_orders": 118.9,
+        "expected_purchase_sessions": 118.9,
+        "estimated_revenue_usd": 8549.7
+      },
+      {
+        "recovery_rate": 0.1,
+        "expected_orders": 237.8,
+        "expected_purchase_sessions": 237.8,
+        "estimated_revenue_usd": 17099.4
+      },
+      {
+        "recovery_rate": 0.2,
+        "expected_orders": 475.6,
+        "expected_purchase_sessions": 475.6,
+        "estimated_revenue_usd": 34198.8
+      }
+    ],
+    "coverage": {
+      "eligible_purchase_events": 3063,
+      "events_with_transaction_id": 2763,
+      "events_with_usd_amount": 3063
+    }
+  },
+  "quality": {
+    "input_rows": 822743,
+    "invalid_rows": 0,
+    "rows_missing_event_id": 0,
+    "rows_missing_session_identity": 0,
+    "rows_invalid_timestamp": 0,
+    "rows_invalid_event_name": 0,
+    "valid_events": 822743,
+    "duplicate_event_rows": 0,
+    "conflicting_event_ids": 0,
+    "observed_sessions": 334029,
+    "sessions_without_landing": 346,
+    "sessions_with_tied_funnel_stages": 9521,
+    "eligible_purchase_events": 3063,
+    "purchase_events_missing_transaction_id": 300,
+    "purchase_events_missing_revenue": 0,
+    "purchase_events_invalid_revenue": 0,
+    "purchase_events_without_ordered_checkout": 2629,
+    "duplicate_transaction_rows": 42,
+    "conflicting_transaction_values": 7,
+    "orders_without_revenue": 0
+  },
+  "segments": [
+    {
+      "channel": "Direct",
+      "device": "Desktop",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 45344,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 10243,
+          "conversion_rate": 0.2258953775582216,
+          "dropoff_sessions": 35101,
+          "dropoff_rate": 0.7741046224417784
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1951,
+          "conversion_rate": 0.043026640790402255,
+          "dropoff_sessions": 8292,
+          "dropoff_rate": 0.8095284584594357
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 680,
+          "conversion_rate": 0.014996471418489768,
+          "dropoff_sessions": 1271,
+          "dropoff_rate": 0.6514607893388006
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 346,
+          "conversion_rate": 0.007630557515878617,
+          "dropoff_sessions": 334,
+          "dropoff_rate": 0.49117647058823527
+        }
+      ],
+      "revenue": {
+        "orders": 335,
+        "orders_with_revenue": 335,
+        "actual_revenue_usd": 25307.0,
+        "average_order_value_usd": 75.54328358208956,
+        "checkout_abandoners": 334,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 16.7,
+            "expected_purchase_sessions": 16.7,
+            "estimated_revenue_usd": 1261.57
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 33.4,
+            "expected_purchase_sessions": 33.4,
+            "estimated_revenue_usd": 2523.15
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 66.8,
+            "expected_purchase_sessions": 66.8,
+            "estimated_revenue_usd": 5046.29
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 391,
+          "events_with_transaction_id": 344,
+          "events_with_usd_amount": 391
+        }
+      }
+    },
+    {
+      "channel": "Direct",
+      "device": "Mobile",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 30763,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 6802,
+          "conversion_rate": 0.2211097747293827,
+          "dropoff_sessions": 23961,
+          "dropoff_rate": 0.7788902252706174
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1275,
+          "conversion_rate": 0.04144589279329064,
+          "dropoff_sessions": 5527,
+          "dropoff_rate": 0.8125551308438694
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 483,
+          "conversion_rate": 0.015700679387575984,
+          "dropoff_sessions": 792,
+          "dropoff_rate": 0.6211764705882353
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 265,
+          "conversion_rate": 0.008614244384487858,
+          "dropoff_sessions": 218,
+          "dropoff_rate": 0.45134575569358176
+        }
+      ],
+      "revenue": {
+        "orders": 249,
+        "orders_with_revenue": 249,
+        "actual_revenue_usd": 18552.0,
+        "average_order_value_usd": 74.50602409638554,
+        "checkout_abandoners": 218,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 10.9,
+            "expected_purchase_sessions": 10.9,
+            "estimated_revenue_usd": 812.12
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 21.8,
+            "expected_purchase_sessions": 21.8,
+            "estimated_revenue_usd": 1624.23
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 43.6,
+            "expected_purchase_sessions": 43.6,
+            "estimated_revenue_usd": 3248.46
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 282,
+          "events_with_transaction_id": 252,
+          "events_with_usd_amount": 282
+        }
+      }
+    },
+    {
+      "channel": "Direct",
+      "device": "Tablet",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 1696,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 357,
+          "conversion_rate": 0.2104952830188679,
+          "dropoff_sessions": 1339,
+          "dropoff_rate": 0.7895047169811321
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 63,
+          "conversion_rate": 0.03714622641509434,
+          "dropoff_sessions": 294,
+          "dropoff_rate": 0.8235294117647058
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 25,
+          "conversion_rate": 0.01474056603773585,
+          "dropoff_sessions": 38,
+          "dropoff_rate": 0.6031746031746031
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 15,
+          "conversion_rate": 0.00884433962264151,
+          "dropoff_sessions": 10,
+          "dropoff_rate": 0.4
+        }
+      ],
+      "revenue": {
+        "orders": 14,
+        "orders_with_revenue": 14,
+        "actual_revenue_usd": 932.0,
+        "average_order_value_usd": 66.57142857142857,
+        "checkout_abandoners": 10,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.5,
+            "expected_purchase_sessions": 0.5,
+            "estimated_revenue_usd": 33.29
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 1.0,
+            "expected_purchase_sessions": 1.0,
+            "estimated_revenue_usd": 66.57
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 2.0,
+            "expected_purchase_sessions": 2.0,
+            "estimated_revenue_usd": 133.14
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 15,
+          "events_with_transaction_id": 14,
+          "events_with_usd_amount": 15
+        }
+      }
+    },
+    {
+      "channel": "Organic Search",
+      "device": "Desktop",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 67532,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 14746,
+          "conversion_rate": 0.21835574246283243,
+          "dropoff_sessions": 52786,
+          "dropoff_rate": 0.7816442575371676
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 2514,
+          "conversion_rate": 0.03722679618551206,
+          "dropoff_sessions": 12232,
+          "dropoff_rate": 0.8295130882951309
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 855,
+          "conversion_rate": 0.012660664573831665,
+          "dropoff_sessions": 1659,
+          "dropoff_rate": 0.6599045346062052
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 433,
+          "conversion_rate": 0.006411775158443405,
+          "dropoff_sessions": 422,
+          "dropoff_rate": 0.4935672514619883
+        }
+      ],
+      "revenue": {
+        "orders": 425,
+        "orders_with_revenue": 425,
+        "actual_revenue_usd": 32934.0,
+        "average_order_value_usd": 77.49176470588235,
+        "checkout_abandoners": 422,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 21.1,
+            "expected_purchase_sessions": 21.1,
+            "estimated_revenue_usd": 1635.08
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 42.2,
+            "expected_purchase_sessions": 42.2,
+            "estimated_revenue_usd": 3270.15
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 84.4,
+            "expected_purchase_sessions": 84.4,
+            "estimated_revenue_usd": 6540.3
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 470,
+          "events_with_transaction_id": 431,
+          "events_with_usd_amount": 470
+        }
+      }
+    },
+    {
+      "channel": "Organic Search",
+      "device": "Mobile",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 46523,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 10138,
+          "conversion_rate": 0.21791372009543666,
+          "dropoff_sessions": 36385,
+          "dropoff_rate": 0.7820862799045634
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1840,
+          "conversion_rate": 0.03955032994432861,
+          "dropoff_sessions": 8298,
+          "dropoff_rate": 0.8185046360228841
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 630,
+          "conversion_rate": 0.013541689057025557,
+          "dropoff_sessions": 1210,
+          "dropoff_rate": 0.657608695652174
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 336,
+          "conversion_rate": 0.007222234163746964,
+          "dropoff_sessions": 294,
+          "dropoff_rate": 0.4666666666666667
+        }
+      ],
+      "revenue": {
+        "orders": 336,
+        "orders_with_revenue": 336,
+        "actual_revenue_usd": 24820.0,
+        "average_order_value_usd": 73.86904761904762,
+        "checkout_abandoners": 294,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 14.7,
+            "expected_purchase_sessions": 14.7,
+            "estimated_revenue_usd": 1085.88
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 29.4,
+            "expected_purchase_sessions": 29.4,
+            "estimated_revenue_usd": 2171.75
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 58.8,
+            "expected_purchase_sessions": 58.8,
+            "estimated_revenue_usd": 4343.5
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 375,
+          "events_with_transaction_id": 342,
+          "events_with_usd_amount": 375
+        }
+      }
+    },
+    {
+      "channel": "Organic Search",
+      "device": "Tablet",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 2606,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 565,
+          "conversion_rate": 0.2168073676132003,
+          "dropoff_sessions": 2041,
+          "dropoff_rate": 0.7831926323867997
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 92,
+          "conversion_rate": 0.035303146584804296,
+          "dropoff_sessions": 473,
+          "dropoff_rate": 0.8371681415929203
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 30,
+          "conversion_rate": 0.011511895625479662,
+          "dropoff_sessions": 62,
+          "dropoff_rate": 0.6739130434782609
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 12,
+          "conversion_rate": 0.004604758250191865,
+          "dropoff_sessions": 18,
+          "dropoff_rate": 0.6
+        }
+      ],
+      "revenue": {
+        "orders": 10,
+        "orders_with_revenue": 10,
+        "actual_revenue_usd": 557.0,
+        "average_order_value_usd": 55.7,
+        "checkout_abandoners": 18,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.9,
+            "expected_purchase_sessions": 0.9,
+            "estimated_revenue_usd": 50.13
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 1.8,
+            "expected_purchase_sessions": 1.8,
+            "estimated_revenue_usd": 100.26
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 3.6,
+            "expected_purchase_sessions": 3.6,
+            "estimated_revenue_usd": 200.52
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 12,
+          "events_with_transaction_id": 10,
+          "events_with_usd_amount": 12
+        }
+      }
+    },
+    {
+      "channel": "Other",
+      "device": "Desktop",
+      "cohort_start": "2020-12-16",
+      "cohort_end": "2020-12-16",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 1,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 1,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": 0,
+          "dropoff_rate": 0.0
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": 0,
+          "dropoff_rate": 0.0
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 0,
+          "conversion_rate": 0.0,
+          "dropoff_sessions": 1,
+          "dropoff_rate": 1.0
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 0,
+          "conversion_rate": 0.0,
+          "dropoff_sessions": 0,
+          "dropoff_rate": null
+        }
+      ],
+      "revenue": {
+        "orders": 0,
+        "orders_with_revenue": 0,
+        "actual_revenue_usd": 0.0,
+        "average_order_value_usd": null,
+        "checkout_abandoners": 0,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
+            "estimated_revenue_usd": null
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
+            "estimated_revenue_usd": null
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 0.0,
+            "expected_purchase_sessions": 0.0,
+            "estimated_revenue_usd": null
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 0,
+          "events_with_transaction_id": 0,
+          "events_with_usd_amount": 0
+        }
+      }
+    },
+    {
+      "channel": "Paid Search",
+      "device": "Desktop",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 8908,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 1860,
+          "conversion_rate": 0.2088010776829816,
+          "dropoff_sessions": 7048,
+          "dropoff_rate": 0.7911989223170184
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 306,
+          "conversion_rate": 0.03435114503816794,
+          "dropoff_sessions": 1554,
+          "dropoff_rate": 0.8354838709677419
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 104,
+          "conversion_rate": 0.011674898967220475,
+          "dropoff_sessions": 202,
+          "dropoff_rate": 0.6601307189542484
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 58,
+          "conversion_rate": 0.006511001347103727,
+          "dropoff_sessions": 46,
+          "dropoff_rate": 0.4423076923076923
+        }
+      ],
+      "revenue": {
+        "orders": 53,
+        "orders_with_revenue": 53,
+        "actual_revenue_usd": 3335.0,
+        "average_order_value_usd": 62.924528301886795,
+        "checkout_abandoners": 46,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 2.3,
+            "expected_purchase_sessions": 2.3,
+            "estimated_revenue_usd": 144.73
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 4.6,
+            "expected_purchase_sessions": 4.6,
+            "estimated_revenue_usd": 289.45
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 9.2,
+            "expected_purchase_sessions": 9.2,
+            "estimated_revenue_usd": 578.91
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 58,
+          "events_with_transaction_id": 54,
+          "events_with_usd_amount": 58
+        }
+      }
+    },
+    {
+      "channel": "Paid Search",
+      "device": "Mobile",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 5980,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 1209,
+          "conversion_rate": 0.20217391304347826,
+          "dropoff_sessions": 4771,
+          "dropoff_rate": 0.7978260869565217
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 204,
+          "conversion_rate": 0.03411371237458194,
+          "dropoff_sessions": 1005,
+          "dropoff_rate": 0.8312655086848635
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 61,
+          "conversion_rate": 0.01020066889632107,
+          "dropoff_sessions": 143,
+          "dropoff_rate": 0.7009803921568627
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 26,
+          "conversion_rate": 0.004347826086956522,
+          "dropoff_sessions": 35,
+          "dropoff_rate": 0.5737704918032787
+        }
+      ],
+      "revenue": {
+        "orders": 26,
+        "orders_with_revenue": 26,
+        "actual_revenue_usd": 1606.0,
+        "average_order_value_usd": 61.76923076923077,
+        "checkout_abandoners": 35,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 1.75,
+            "expected_purchase_sessions": 1.75,
+            "estimated_revenue_usd": 108.1
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 3.5,
+            "expected_purchase_sessions": 3.5,
+            "estimated_revenue_usd": 216.19
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 7.0,
+            "expected_purchase_sessions": 7.0,
+            "estimated_revenue_usd": 432.38
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 28,
+          "events_with_transaction_id": 26,
+          "events_with_usd_amount": 28
+        }
+      }
+    },
+    {
+      "channel": "Paid Search",
+      "device": "Tablet",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 353,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 75,
+          "conversion_rate": 0.21246458923512748,
+          "dropoff_sessions": 278,
+          "dropoff_rate": 0.7875354107648725
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 16,
+          "conversion_rate": 0.0453257790368272,
+          "dropoff_sessions": 59,
+          "dropoff_rate": 0.7866666666666666
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 7,
+          "conversion_rate": 0.019830028328611898,
+          "dropoff_sessions": 9,
+          "dropoff_rate": 0.5625
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 3,
+          "conversion_rate": 0.0084985835694051,
+          "dropoff_sessions": 4,
+          "dropoff_rate": 0.5714285714285714
+        }
+      ],
+      "revenue": {
+        "orders": 2,
+        "orders_with_revenue": 2,
+        "actual_revenue_usd": 172.0,
+        "average_order_value_usd": 86.0,
+        "checkout_abandoners": 4,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.2,
+            "expected_purchase_sessions": 0.2,
+            "estimated_revenue_usd": 17.2
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 0.4,
+            "expected_purchase_sessions": 0.4,
+            "estimated_revenue_usd": 34.4
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 0.8,
+            "expected_purchase_sessions": 0.8,
+            "estimated_revenue_usd": 68.8
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 3,
+          "events_with_transaction_id": 2,
+          "events_with_usd_amount": 3
+        }
+      }
+    },
+    {
+      "channel": "Referral",
+      "device": "Desktop",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 32829,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 8006,
+          "conversion_rate": 0.24386974930701513,
+          "dropoff_sessions": 24823,
+          "dropoff_rate": 0.7561302506929849
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1550,
+          "conversion_rate": 0.047214353163361665,
+          "dropoff_sessions": 6456,
+          "dropoff_rate": 0.806395203597302
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 597,
+          "conversion_rate": 0.018185141186146395,
+          "dropoff_sessions": 953,
+          "dropoff_rate": 0.6148387096774194
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 333,
+          "conversion_rate": 0.010143470711870602,
+          "dropoff_sessions": 264,
+          "dropoff_rate": 0.44221105527638194
+        }
+      ],
+      "revenue": {
+        "orders": 341,
+        "orders_with_revenue": 341,
+        "actual_revenue_usd": 25889.0,
+        "average_order_value_usd": 75.9208211143695,
+        "checkout_abandoners": 264,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 13.2,
+            "expected_purchase_sessions": 13.2,
+            "estimated_revenue_usd": 1002.15
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 26.4,
+            "expected_purchase_sessions": 26.4,
+            "estimated_revenue_usd": 2004.31
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 52.8,
+            "expected_purchase_sessions": 52.8,
+            "estimated_revenue_usd": 4008.62
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 376,
+          "events_with_transaction_id": 345,
+          "events_with_usd_amount": 376
+        }
+      }
+    },
+    {
+      "channel": "Referral",
+      "device": "Mobile",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 22570,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 5475,
+          "conversion_rate": 0.24257864421798847,
+          "dropoff_sessions": 17095,
+          "dropoff_rate": 0.7574213557820115
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1098,
+          "conversion_rate": 0.04864864864864865,
+          "dropoff_sessions": 4377,
+          "dropoff_rate": 0.7994520547945205
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 413,
+          "conversion_rate": 0.018298626495347806,
+          "dropoff_sessions": 685,
+          "dropoff_rate": 0.6238615664845173
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 247,
+          "conversion_rate": 0.010943730615861763,
+          "dropoff_sessions": 166,
+          "dropoff_rate": 0.4019370460048426
+        }
+      ],
+      "revenue": {
+        "orders": 252,
+        "orders_with_revenue": 252,
+        "actual_revenue_usd": 16437.0,
+        "average_order_value_usd": 65.22619047619048,
+        "checkout_abandoners": 166,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 8.3,
+            "expected_purchase_sessions": 8.3,
+            "estimated_revenue_usd": 541.38
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 16.6,
+            "expected_purchase_sessions": 16.6,
+            "estimated_revenue_usd": 1082.75
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 33.2,
+            "expected_purchase_sessions": 33.2,
+            "estimated_revenue_usd": 2165.51
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 298,
+          "events_with_transaction_id": 255,
+          "events_with_usd_amount": 298
+        }
+      }
+    },
+    {
+      "channel": "Referral",
+      "device": "Tablet",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 1249,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 309,
+          "conversion_rate": 0.24739791833466773,
+          "dropoff_sessions": 940,
+          "dropoff_rate": 0.7526020816653323
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 56,
+          "conversion_rate": 0.04483586869495596,
+          "dropoff_sessions": 253,
+          "dropoff_rate": 0.8187702265372169
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 22,
+          "conversion_rate": 0.017614091273018415,
+          "dropoff_sessions": 34,
+          "dropoff_rate": 0.6071428571428571
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 14,
+          "conversion_rate": 0.01120896717373899,
+          "dropoff_sessions": 8,
+          "dropoff_rate": 0.36363636363636365
+        }
+      ],
+      "revenue": {
+        "orders": 15,
+        "orders_with_revenue": 15,
+        "actual_revenue_usd": 1261.0,
+        "average_order_value_usd": 84.06666666666666,
+        "checkout_abandoners": 8,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.4,
+            "expected_purchase_sessions": 0.4,
+            "estimated_revenue_usd": 33.63
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 0.8,
+            "expected_purchase_sessions": 0.8,
+            "estimated_revenue_usd": 67.25
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 1.6,
+            "expected_purchase_sessions": 1.6,
+            "estimated_revenue_usd": 134.51
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 16,
+          "events_with_transaction_id": 16,
+          "events_with_usd_amount": 16
+        }
+      }
+    },
+    {
+      "channel": "Unknown",
+      "device": "Desktop",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 39053,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 9240,
+          "conversion_rate": 0.23660154149489157,
+          "dropoff_sessions": 29813,
+          "dropoff_rate": 0.7633984585051085
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1862,
+          "conversion_rate": 0.04767879548306148,
+          "dropoff_sessions": 7378,
+          "dropoff_rate": 0.7984848484848485
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 708,
+          "conversion_rate": 0.01812920902363455,
+          "dropoff_sessions": 1154,
+          "dropoff_rate": 0.6197636949516648
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 383,
+          "conversion_rate": 0.009807185107418124,
+          "dropoff_sessions": 325,
+          "dropoff_rate": 0.4590395480225989
+        }
+      ],
+      "revenue": {
+        "orders": 394,
+        "orders_with_revenue": 394,
+        "actual_revenue_usd": 26057.0,
+        "average_order_value_usd": 66.13451776649747,
+        "checkout_abandoners": 325,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 16.25,
+            "expected_purchase_sessions": 16.25,
+            "estimated_revenue_usd": 1074.69
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 32.5,
+            "expected_purchase_sessions": 32.5,
+            "estimated_revenue_usd": 2149.37
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 65.0,
+            "expected_purchase_sessions": 65.0,
+            "estimated_revenue_usd": 4298.74
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 434,
+          "events_with_transaction_id": 401,
+          "events_with_usd_amount": 434
+        }
+      }
+    },
+    {
+      "channel": "Unknown",
+      "device": "Mobile",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 26770,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 6371,
+          "conversion_rate": 0.23799028763541277,
+          "dropoff_sessions": 20399,
+          "dropoff_rate": 0.7620097123645873
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 1270,
+          "conversion_rate": 0.047441165483750464,
+          "dropoff_sessions": 5101,
+          "dropoff_rate": 0.8006592371684194
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 491,
+          "conversion_rate": 0.018341426970489353,
+          "dropoff_sessions": 779,
+          "dropoff_rate": 0.6133858267716535
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 266,
+          "conversion_rate": 0.009936496077698916,
+          "dropoff_sessions": 225,
+          "dropoff_rate": 0.45824847250509165
+        }
+      ],
+      "revenue": {
+        "orders": 256,
+        "orders_with_revenue": 256,
+        "actual_revenue_usd": 17265.0,
+        "average_order_value_usd": 67.44140625,
+        "checkout_abandoners": 225,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 11.25,
+            "expected_purchase_sessions": 11.25,
+            "estimated_revenue_usd": 758.72
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 22.5,
+            "expected_purchase_sessions": 22.5,
+            "estimated_revenue_usd": 1517.43
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 45.0,
+            "expected_purchase_sessions": 45.0,
+            "estimated_revenue_usd": 3034.86
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 290,
+          "events_with_transaction_id": 258,
+          "events_with_usd_amount": 290
+        }
+      }
+    },
+    {
+      "channel": "Unknown",
+      "device": "Tablet",
+      "cohort_start": "2020-11-01",
+      "cohort_end": "2021-01-31",
+      "stages": [
+        {
+          "stage": "landing",
+          "label": "Landing",
+          "sessions": 1506,
+          "conversion_rate": 1.0,
+          "dropoff_sessions": null,
+          "dropoff_rate": null
+        },
+        {
+          "stage": "view_item",
+          "label": "View item",
+          "sessions": 365,
+          "conversion_rate": 0.24236387782204516,
+          "dropoff_sessions": 1141,
+          "dropoff_rate": 0.7576361221779548
+        },
+        {
+          "stage": "add_to_cart",
+          "label": "Add to cart",
+          "sessions": 70,
+          "conversion_rate": 0.04648074369189907,
+          "dropoff_sessions": 295,
+          "dropoff_rate": 0.8082191780821918
+        },
+        {
+          "stage": "begin_checkout",
+          "label": "Begin checkout",
+          "sessions": 24,
+          "conversion_rate": 0.01593625498007968,
+          "dropoff_sessions": 46,
+          "dropoff_rate": 0.6571428571428571
+        },
+        {
+          "stage": "purchase",
+          "label": "Purchase",
+          "sessions": 15,
+          "conversion_rate": 0.0099601593625498,
+          "dropoff_sessions": 9,
+          "dropoff_rate": 0.375
+        }
+      ],
+      "revenue": {
+        "orders": 13,
+        "orders_with_revenue": 13,
+        "actual_revenue_usd": 534.0,
+        "average_order_value_usd": 41.07692307692308,
+        "checkout_abandoners": 9,
+        "scenarios": [
+          {
+            "recovery_rate": 0.05,
+            "expected_orders": 0.45,
+            "expected_purchase_sessions": 0.45,
+            "estimated_revenue_usd": 18.48
+          },
+          {
+            "recovery_rate": 0.1,
+            "expected_orders": 0.9,
+            "expected_purchase_sessions": 0.9,
+            "estimated_revenue_usd": 36.97
+          },
+          {
+            "recovery_rate": 0.2,
+            "expected_orders": 1.8,
+            "expected_purchase_sessions": 1.8,
+            "estimated_revenue_usd": 73.94
+          }
+        ],
+        "coverage": {
+          "eligible_purchase_events": 15,
+          "events_with_transaction_id": 13,
+          "events_with_usd_amount": 15
+        }
+      }
+    }
+  ]
+}

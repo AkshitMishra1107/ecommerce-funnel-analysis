@@ -30,11 +30,12 @@ globalThis.checkoutCompassRollup = function rollup(report, segments) {
       .map(key => [key, sum(segments, segment => segment.revenue.coverage?.[key])]),
   );
   const abandoners = sum(segments, segment => segment.revenue.checkout_abandoners);
+  const knownOrders = sum(segments, segment => segment.revenue.orders);
+  const unknownOrderIds = coverage.eligible_purchase_events > 0 && coverage.events_with_transaction_id === 0;
   const revenue = {
-    orders: coverage.eligible_purchase_events > 0 && coverage.events_with_transaction_id === 0
-      ? null : sum(segments, segment => segment.revenue.orders),
+    orders: unknownOrderIds ? null : knownOrders,
     orders_with_revenue: ordersWithRevenue,
-    actual_revenue_usd: coverage.eligible_purchase_events > 0 && ordersWithRevenue === 0
+    actual_revenue_usd: unknownOrderIds || (knownOrders > 0 && ordersWithRevenue === 0)
       ? null : Number(observedCents) / 100,
     average_order_value_usd: roundedDollars(observedCents, BigInt(ordersWithRevenue)),
     checkout_abandoners: abandoners,

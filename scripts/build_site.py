@@ -12,7 +12,7 @@ SOURCES = {
     },
     'ga4': {
         'display': 'Google GA4 sample data',
-        'description': 'Obfuscated Google Merchandise Store event export. First observed page view defines landing.',
+        'description': 'Official Google Merchandise Store sample, queried directly in BigQuery across 92 daily tables. The source contains 4,295,584 events. The model uses 822,743 funnel events and defines landing as the first observed page view. Google has obfuscated the sample.',
     },
     'ga4-mirror': {
         'display': 'Observed GA4 snapshot',
