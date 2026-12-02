@@ -6,6 +6,23 @@ An end-to-end e-commerce funnel and drop-off analysis built with **Python, DuckD
 
 Read [Checkout Compass's implementation guide](docs/implementation-guide.md) for the complete data flow, source-file map, calculations, testing, deployment, and an interview walkthrough.
 
+## Dashboard preview
+
+![Checkout Compass showing the ordered funnel, checkout drop-off, observed revenue, and recovery assumptions](docs/images/checkout-funnel.jpg)
+
+The official GA4 sample produces **333,683 landing sessions** and **2,378 recorded checkout exits** in the strict ordered funnel. The page separates reported purchase revenue from hypothetical recovery. The displayed **$17,099.40** is a 10% recovery scenario, not measured lost revenue. [Open the dashboard](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/) · [Frontend review and capture notes](docs/frontend-review.md)
+
+<details>
+<summary>Overview and filtered phone layout</summary>
+
+![Checkout Compass overview with source labeling, channel and device filters, and funnel indicators](docs/images/checkout-overview.jpg)
+
+<img src="docs/images/checkout-mobile.jpg" alt="Checkout Compass at a 390-pixel phone viewport with the Mobile device filter selected, showing 132,606 landing sessions" width="320">
+
+The phone capture has the **Mobile device filter** selected; its 132,606 landing sessions and $6,595.34 scenario therefore differ from the all-device report. Captured from the live dashboard on 2 December 2026. The historical source covers 1 November 2020 through 31 January 2021 and is Google's obfuscated sample.
+
+</details>
+
 ## Official GA4 analysis · 92 days
 
 The project profiles **4,295,584 source events** directly in Google's public BigQuery dataset for **November 1, 2020 through January 31, 2021**. The ordered model uses **822,743 relevant events** after selecting funnel stages, resolving session identities, deduplicating projected events, and retaining the first page view per session. Google's sample is obfuscated and can contain internal inconsistencies. [Official dataset documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
