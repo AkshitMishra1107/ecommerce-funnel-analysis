@@ -53,6 +53,7 @@ class FunnelTest(unittest.TestCase):
             event("tie-02", "tied", "landing", 0),
             event("tie-01", "tied", "view_item", 0),
             event("tie-03", "tied", "add_to_cart", 1),
+            event("tie-04", "tied", "begin_checkout", 1),
         ]
         retried = [
             event("retry-01", "retry", "landing", 0),
@@ -62,7 +63,7 @@ class FunnelTest(unittest.TestCase):
             event("retry-05", "retry", "begin_checkout", 4),
         ]
         shared = path("shared", STAGES[:1]) + [
-            event("shared-other", "shared", "view_item", 1, user="u2"),
+            event("shared-other", "shared", "view_item", 0, user="u2"),
         ]
         ordered_tie = [
             event(f"ordered-{index:02d}", "ordered", stage)
@@ -83,6 +84,7 @@ class FunnelTest(unittest.TestCase):
         self.assertEqual(summary["stages"][-1]["conversion_rate"], 0.2)
         self.assertEqual(summary["stages"][-1]["dropoff_rate"], 0.5)
         self.assertEqual(summary["quality"]["sessions_without_landing"], 1)
+        self.assertEqual(summary["quality"]["sessions_with_tied_funnel_stages"], 2)
         self.assertEqual(summary["quality"]["purchase_events_without_ordered_checkout"], 1)
 
     def test_revenue_counts_each_order_once_and_rejects_non_usd_values(self):
@@ -167,7 +169,7 @@ class FunnelTest(unittest.TestCase):
         ])
         self.assertEqual([row["stages"][-1]["sessions"] for row in segments], [1, 1])
         self.assertEqual([row["revenue"]["orders"] for row in segments], [1, 0])
-        self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, None])
+        self.assertEqual([row["revenue"]["actual_revenue_usd"] for row in segments], [25.0, 0.0])
         self.assertEqual([row["revenue"]["coverage"] for row in segments], [
             {
                 "eligible_purchase_events": 1,

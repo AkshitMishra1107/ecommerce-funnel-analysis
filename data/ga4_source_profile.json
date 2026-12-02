@@ -1,0 +1,16 @@
+{
+  "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce",
+  "first_event_date": "20201101",
+  "last_event_date": "20210131",
+  "add_to_cart_events": 58543,
+  "checkout_events": 38757,
+  "page_view_events": 1350428,
+  "product_view_events": 386068,
+  "purchase_events": 5692,
+  "purchase_events_with_transaction_id": 4786,
+  "purchase_events_with_usd": 5692,
+  "session_start_events": 354970,
+  "source_days": 92,
+  "source_events": 4295584,
+  "profile_sql_sha256": "7f3851487cc540b973907a62e1739e1b302b087abaf67bc0ccd664d3355633ac"
+}

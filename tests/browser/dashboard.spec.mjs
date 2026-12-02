@@ -26,18 +26,18 @@ test('device filters and the downloadable report work at phone width', async ({ 
   expect((await response.json()).revenue.actual_revenue_usd).toBe(49990.8);
 });
 
-test('the default dashboard uses observed GA4 events and links to the fictional revenue scenarios', async ({ page }) => {
+test('the primary report uses official observed orders and revenue', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Observed GA4 data · 92 days', { exact: true })).toBeVisible();
-  await expect(page.locator('#visits')).toHaveText('354,857');
-  await expect(page.locator('#abandoners')).toHaveText('2,345');
-  await expect(page.locator('#actual')).toHaveText('—');
-  await expect(page.locator('#upside-title')).toHaveText('Checkout completion');
-  await expect(page.locator('#upside')).toHaveText('53.8%');
+  await expect(page.getByText('Google GA4 sample data', { exact: true })).toBeVisible();
+  await expect(page.locator('#visits')).toHaveText('333,683');
+  await expect(page.locator('#abandoners')).toHaveText('2,378');
+  await expect(page.locator('#actual')).toHaveText('$195,658.00');
+  await expect(page.locator('#upside')).toHaveText('$17,099.40');
+  await expect(page.locator('#revenue-coverage')).toContainText('2,763 of 3,063');
   const report = await (await page.request.get('/summary.json')).json();
-  expect(report.revenue.orders).toBeNull();
-  expect(report.revenue.actual_revenue_usd).toBeNull();
-  expect(report.revenue.coverage.eligible_purchase_events).toBe(3044);
+  expect(report.revenue.orders).toBe(2721);
+  expect(report.revenue.actual_revenue_usd).toBe(195658);
+  expect(report.revenue.coverage.eligible_purchase_events).toBe(3063);
   await page.getByRole('link', { name: 'View revenue scenario demo' }).click();
   await expect(page.getByText('Fictional demo data', { exact: true })).toBeVisible();
 });

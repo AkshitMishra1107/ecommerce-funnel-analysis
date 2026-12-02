@@ -164,6 +164,12 @@ cleaned AS (
         count(*) FILTER (WHERE event_name = 'purchase') AS purchase_events
     FROM ordered_events
 ),
+stage_ties AS (
+    SELECT user_id, session_id
+    FROM ordered_events
+    GROUP BY user_id, session_id, occurred_at
+    HAVING count(DISTINCT event_name) > 1
+),
 eligible AS (
     SELECT
         count(*) AS eligible_purchase_events,
@@ -204,6 +210,7 @@ SELECT
     (SELECT count(*) FROM event_conflicts) AS conflicting_event_ids,
     observed_sessions,
     observed_sessions - (SELECT count(*) FROM journeys) AS sessions_without_landing,
+    (SELECT count(DISTINCT (user_id, session_id)) FROM stage_ties) AS sessions_with_tied_funnel_stages,
     eligible.*,
     purchase_events - eligible_purchase_events AS purchase_events_without_ordered_checkout,
     eligible_purchase_events - purchase_events_missing_transaction_id - (SELECT count(*) FROM attributed_orders)

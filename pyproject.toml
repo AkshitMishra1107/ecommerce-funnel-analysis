@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "checkout-compass"
-version = "1.0.0"
+version = "1.1.0"
 description = "Ordered e-commerce funnels and revenue recovery scenarios with DuckDB and Python"
 readme = "README.md"
 requires-python = ">=3.11"

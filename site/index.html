@@ -102,6 +102,7 @@
       </div>
       <details><summary>How sessions and revenue are counted</summary>
         <p>Each session enters at its first landing. A later stage counts only when that session reached every earlier stage in order. Channel and device come from the landing event. Orders are deduplicated by transaction ID. Missing order amounts are excluded from average order value.</p>
+        <p>Events with the same timestamp can have uncertain order. The adapters give later stages priority in timestamp ties so those ties cannot establish progression. The data quality section counts affected sessions.</p>
       </details>
       <details><summary>Data quality</summary><dl id="quality-stats" class="detail-stats"></dl></details>
     </section>
