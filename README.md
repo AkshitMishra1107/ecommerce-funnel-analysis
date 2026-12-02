@@ -4,6 +4,8 @@ An end-to-end e-commerce funnel and drop-off analysis built with **Python, DuckD
 
 **[Explore the observed GA4 funnel](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/)** · **[Try the fictional revenue scenarios](https://akshitmishra1107.github.io/ecommerce-funnel-analysis/demo/)**
 
+Read the [implementation guide](docs/implementation-guide.md) for the complete data flow, source-file map, calculations, testing, deployment, and an interview walkthrough. The [two-project reading guide](https://github.com/AkshitMishra1107/navguard/blob/main/docs/projects-reading-guide.md) explains how this work differs from NAVGuard.
+
 ## Official GA4 analysis · 92 days
 
 The project profiles **4,295,584 source events** directly in Google's public BigQuery dataset for **November 1, 2020 through January 31, 2021**. The ordered model uses **822,743 relevant events** after selecting funnel stages, resolving session identities, deduplicating projected events, and retaining the first page view per session. Google's sample is obfuscated and can contain internal inconsistencies. [Official dataset documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
